@@ -1,0 +1,3020 @@
+%% LyX 2.5.2 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{array}
+\usepackage{float}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{varwidth}
+\usepackage{graphicx}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+
+\Title{Climatological Normals and Anomalies Values and Their Association
+with Forest-Fire Burned Area and Duration, in Three Greek Regions.}
+
+\Author{Constantina Kopitsa$^{1}$, \textsubscript{\textsuperscript{}}Ioannis
+G. Tsoulos$^{2*}$, Vasileios Charilogis$^{3}$}
+
+
+\address{$^{1}\quad$Department of Informatics and Telecommunications. University
+of Ioannina, \\
+$^{2}\quad$Department of Informatics and Telecommunications. University
+of Ioannina, \\
+$^{3}\quad$Department of Informatics and Telecommunications. University
+of Ioannina, }
+
+
+\corres{Correspondence: itsoulos@uoi.gr}
+
+
+\abstract{In this study, we examine the relationship between climatological
+normal and anomalous meteorological conditions with forest-fire burned-area
+classes\textbf{, }in three Greek regions. Thus, we selected three
+distinct regions of Greece spanning a distance of approximately 1.000
+kilometers, in order to ensure impartial findings that are not confined
+to a single area and, consequently to avoid creating a misleading
+impression. The first area of interest is Attica, with 952 rows of
+climatological data and fire duration records, for the period 2011-2025.
+The second area lies further south and is Crete, with 1.696 rows of
+climatological data and fire duration records, for the period 2011-2025.
+The third area of interest is located further north and is Eastern
+Macedonia \& Thrace, with 563 rows of climatological data and fire
+duration records, for the period 2022-2025. The baseline for our analysis
+was established using climatological data from 1980--2010 for the
+regions of Attica and Crete, and from 1992--2021 for Eastern Macedonia
+and Thrace, reflecting the earliest available records for that area.
+The analysis focuses on temperature, wind speed, and humidity. The
+datasets were processed to derive monthly mean values representing
+the climatological normals. We then compared these normals with the
+meteorological conditions present at the onset of wildfire events
+during the period 2011--2025 for Attica and Crete as for Eastern
+Macedonia \& Thrace the events were during 2022-2025. Our findings
+describe associations between climatic anomaly indicators, forest
+fire-duration class, and the binary burned-area target, rather than
+causal effects. The machine learning experiments examined the classification
+of burned-area outcomes under the derived climatological conditions.
+FC2 (Two Feature Construction), GenClass, and Adam yielded similar
+classification errors averaged across the three regions: 12.18\% (accuracy
+87.82\%), 12.14\% (accuracy 87.86\%), and 12.12\% (accuracy 87.88\%)
+respectively with a difference of only 0.07 percentage point between
+the lowest and highest values.}
+
+
+\keyword{Climate change; machine learning; neural networks}
+
+\DeclareTextSymbolDefault{\textquotedbl}{T1}
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% Variable width box for table cells
+\newenvironment{cellvarwidth}[1][t]
+    {\begin{varwidth}[#1]{\linewidth}}
+    {\@finalstrut\@arstrutbox\end{varwidth}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+%  LaTeX support: latex@mdpi.com
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+%=================================================================
+%\documentclass[preprints,article,submit,moreauthors]{Definitions/mdpi}
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, investment, fclam, jintelligence, journalmedia, jrfm, jsam, languages, opermanag, peacestud, pmh, psycholint, publications, tourismhosp, youth
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, laws, literature, religions, risks, socsci
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acn, acoustics, actuators, addictions, addictprev, adhesives, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, aichem, aieng, aimater, aimed, aipa, air, aisens, aisoc, algorithms, allergies, alloys, amh, analog, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aps, aquacj, archaeolstud, architecture, arm, arthropoda, asc, asi, astronautics, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, bioresourbioprod, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, cancers, carbon, cardio, cardiogenetics, cardiovascmed, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complexities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, culture, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, dhi, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, drugreact, drylands, dynamics, earth, ebj, ecm, ecologies, edm, eesp, electricity, electrochem, electronicmat, electronics, embodiedintell, encyclopedia, endocrines, energies, eng, engproc, entomology, entropy, environments, environremediat, epidemiologia, epigenomes, esa, est, fermentation, fibers, fintech, fire, fishes, fluids, foodeng, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, freshwater, fuels, future, futureinternet, futurepharmacol, futurephys, futuretransp, galaxies, gases, gastroent, gastrointestdisord, gastronomy, gels, genes, geochem, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, germs, glacies, grainsci, grasses, green, greenhealth, gucdd, gynecolcancer, hardware, hazardousmatters, healthcare, healthcmater, hearts, hemato, hematolrep, hep, heritage, higheredu, highthroughput, horticulturae, hospitals, hydrobiology, hydrogen, hydrology, hydrometeorology, hydropower, hygiene, idr, iic, ijem, ijerph, ijgi, ijmd, ijms, ijns, ijom, ijp, ijpb, ijt, ijtm, ijtpp, ijtst, ime, immuno, industries, inflammj, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jaestheticmed, jal, japma, jcdd, jcm, jcp, jcrm, jcs, jcto, jdad, jdb, jdream, jemr, jeta, jfb, jfmk, jfth, jgbg, jgg, jimaging, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joi, joitmc, joma, jop, joptm, jor, jox, jpbi, jphytomed, jpm, jsan, jtaer, jvd, jzbg, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, lam, land, lasers, legumes, life, lights, limnolrev, lipidology, liquids, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, maritime, materials, materproc, mathematics, mca, mcb, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mollusca, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neuroimaging, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, occuphealth, oceans, ohbm, onco, optics, oral, organics, organoids, osteology, oxygen, pandemics, parasites, parasitologia, particles, pathogens, pathophysiology, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, phc, philosophies, photochem, photonics, photovoltaics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, precision, precisoncol, preprints, proceedings, processes, prosthesis, proteomes, psf, psychiatryint, psychoactives, purification, quantumrep, quaternary, qubs, radiation, rareearths, rdt, reactions, realestate, receptors, recycling, regeneration, remotesensing, reports, reprodmed, resources, rheumato, rjpm, robotics, rsee, ruminants, safety, sanpp, sca, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, shi, signals, sinusitis, siuj, skins, smartcities, smartfish, sna, societies, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stratsediment, stresses, strokerep, superintelligence, surfaces, surgeries, suschem, sustainability, sustainfoods, sustainpackag, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, toxics, toxins, tph, transplantology, transportation, traumacare, traumas, tri, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, welding, wem, wevj, wild, wind, women, world, zoonoticdis
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by:
+% abstract, addendum, article, book, bookreview, briefreport, casereport, comment, commentary, communication, conferenceproceedings, correction, conferencereport, entry, expressionofconcern, extendedabstract, datadescriptor, editorial, essay, erratum, hypothesis, interestingimage, obituary, opinion, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, systematicreview, supfile, technicalnote, viewpoint, guidelines, registeredreport, tutorial
+% supfile = supplementary materials
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\setcounter{page}{\@firstpage}
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{}
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{}
+\datepublished{}
+%\datecorrected{} % For corrected papers include a "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers include a "RETRACTED: XXX" date in the original paper.
+%\doinum{} % Used for some special journals, like molbank
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, lineno, float, amsmath, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, cleveref, amsthm, hyphenat, natbib, hyperref, footmisc, url, geometry, newfloat, caption
+%=================================================================
+%% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+%=================================================================
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences:
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data:
+%\dataset{DOI number or link to the deposited data set in cases where the data set is published or set to be published separately. If the data set is submitted and will be published as a supplement to this paper in the journal Data, this field will be filled by the editors of the journal. In this case, please make sure to submit the data set as a supplement when entering your manuscript into our manuscript editorial system.}
+%\datasetlicense{license under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{Instead of the abstract}
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent This is an optional section, the goal of which is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple overview allowing the reader to quickly and simply find out what the article is about and what can be cited from it. Each of these parts should be up to 2 bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What are the implications of the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+This study investigates the association between region-specific climatological
+conditions and the burned-area outcomes of forest fire events. The
+classification target is the observed burned-area class (burned\_area),
+rather than a rule-based indicator combining climatic classes and
+fire duration. The binary target was derived exclusively from the
+Hellenic fire Service data: Burned forests, Burned forest area and
+Burned grove (small forest), as in Table \ref{tab:Table-2-Primary-table-with}.
+An incident was assigned to class 1 when its burned area was at least
+50 stremmata (5 ha), and to class 0 when it was below 50 stremmata.
+Fire-duration information and climatological variables were not used
+to construct the target The objective was to characterize and define
+meteorological conditions using study-specific climatological reference
+periods selected according to the availability and consistency of
+the regional climatological datasets. Accordingly, this study evaluates:
+the recorded burned-area outcomes in relation to meteorological conditions
+it does not estimate causal effects. 
+
+To characterize the meteorological context of the fire events, observed
+conditions were considered relative to region-specific climatological
+periods, selected according to data availability and consistency.
+The reference periods were 1980 - 2010 for Attica and Crete, and 1992
+- 2021 for Eastern Macedonia \& Thrace. Although these periods show
+a minor deviation from the standard WMO climatological normals periods,
+namely 1981 - 2010 and 1991 - 2020 \citep{WMO}, the calculated anomalies
+still represent deviations from the corresponding reference climatology.
+Therefore, this deviation does not change the definition or interpretation
+of the anomalies. Following the definition of these climatological
+and anomaly-based indicators, the study proceeds to evaluate their
+predictive relevance using computational modeling approaches. At the
+final stage of the study, the results will be validated using machine
+learning techniques \citep{Huntingford 2019}, including: NEAT, RBF,
+ADAM, L-BFGS, GENCLASS, and FC2.
+
+Preliminary analysis of the dataset reveals that, from the starting
+year of 2000 to the endpoint of 2025, there has been a notable increase
+both in the duration of forest fires and in the anomalies values of
+the climatic changes across the three regions under investigation.
+This raises well founded concerns, because it is well established
+that rising environmental temperatures extend the fire season into
+periods of the year when such phenomena were previously uncommon,
+including the winter and autumn months. 
+
+A noteworthy example of this is Canada, in 2023, experienced its warmest
+and driest conditions since 1980, which in turn fueled exceptionally
+intense wildfires that persisted for nearly five months, according
+to NASA \citep{NASA 2023}. Continuing this discussion, a study on
+the 2025 Los Angeles wildfires indicated that Climate change has increased
+the likelihood of the conditions that fueled these destructive fires
+by roughly 35 percent compared with a world that had not yet experienced
+industrial era warming \citep{National Geographic}. Concerning Europe,
+data from the Copernicus Climate Change Service indicates that Europe
+experienced its hottest summer on record in 2025. Globally, the June
+-- August 2025 period also marked the warmest summer ever observed,
+with temperatures rising 0.7\,°C above the 1991--2020 average. The
+risk of wildfires is projected to rise even further as a consequence
+of ongoing climate change \citep{European Civil Protection}.
+
+In the following, we will present relevant studies by organizing them
+according to their main research focus. 
+
+The first group of related studies focuses on the relationship between
+weather and climate conditions and wildfire activity. In 1988, a study
+examined how meteorological variables relate to the monthly area burned
+by wildfires during the May--August period from 1953 to 1980 across
+nine Canadian provinces \citep{Flannigan et al.}. Later, regional
+fire history analyses showed that spatial synchrony among fire events
+can reflect the strong influence of climate on fire regimes and explain
+non- equilibrium ecosystem dynamics \citep{Swetnam 1993}. 
+
+The second group of studies focuses on how climate change may alter
+fire behavior and forest disturbance patterns. In 1998, an article
+reported that Climate change, as projected, poses significant challenges
+for forest fire management in both Canada and Russia \citep{Stocs et al.}.
+Also, a study explored how climate change influences forest fire activity
+and discusses the subsequent implications for forest ecosystems across
+the United States \citep{Flannigan 2000}. Related research further
+suggested that, as a consequence of climate change, forests may soon
+experience rapid shifts in the timing, intensity, frequency, and extent
+of disturbances \citep{Dale et al.}. Subsequent studies reinforced
+the conclusion that weather and climate are the primary factors influencing
+fire activity, and that these factors are changing due to human-induced
+climate change \citep{Flannigan 2006}. 
+
+The third group of studies focuses on climate change, fire-weather
+conditions, and extreme wildfire risk. In 2011, it was reported that
+shifting climate conditions, marked by an average increase in minimum
+temperatures of approximately 1.3°C and a 15\% reduction in winter
+precipitation, indicate an intensified risk of forest fires in the
+future \citep{Giannakopoulos 2011}, while broader assessments have
+examined climate change and disruptions to global fire activity \citep{Moritz et al.}.
+Other studies have emphasized that fire danger is directly influenced
+by weather and climatic conditions \citep{De Rigo}, and developed
+a simulation model to project future conditions in 2060, which highlighted
+that climate change heightens the probability of extreme wildfire
+events \citep{Di Virgilio 2019}. Review studies published in 2020
+and 2022 further synthesized the growing body of evidence linking
+climate change, wildfire activity, and fire weather \citep{Jones,Jones 2022}.
+Recent work has also illustrated the growing vulnerability of forests
+to fire disturbances under climate change \citep{Jones 2024}, and
+examined forest loss associated with extreme wildfire events intensified
+by climate change \citep{Huang 2025}. In closing the overview of
+studies related to our own, we now proceed with a brief summary of
+the main types of forest fires and their key characteristics. In this
+context, and given that the present research focuses exclusively on
+wildfires occurring within forested areas, only the categories relevant
+to forest fire behavior will be presented.
+
+There are three principal categories of wildfires: surface fires,
+ground fires, and crown fires \citep{Forest Research}. 
+\begin{enumerate}
+\item Surface fires are the most widespread, consuming fuels such as heather,
+grasses, bracken, and gorse. These fires can burn intensely, advance
+rapidly with extended flame lengths, and reach high levels of fire
+intensity. Such fuels often accumulate along roadsides and forest
+tracks, during the early stages before canopy closure, and following
+thinning operations.
+\item Ground fires burn through peat and soil organic material, posing a
+significant threat to carbon reserves. Smouldering peat fires are
+particularly difficult to suppress and can reignite repeatedly.
+\item Crown fires are less common and typically occur during periods of
+extreme heat and drought, yet they represent the most hazardous form
+of wildfire. They develop when surface fires spread upward through
+ladder fuels, such as: tall shrubs, low tree canopies, standing deadwood,
+and trees weakened or destabilized by wind, thereby increasing the
+likelihood of fire reaching and propagating through the forest canopy.
+\end{enumerate}
+The remaining of this article is organized as follows: in section
+\ref{sec:Materials-and-Methods} the used datasets are fully described,
+in section \ref{sec:Results} the experimental results from the application
+of various machine learning methods to the described datasets are
+listed and finally in section \ref{sec:Conclusions} a series of conclusions
+are presented.
+
+\section{Materials and Methods\label{sec:Materials-and-Methods}}
+
+\subsection{The dataset employed}
+
+For the purposes of our study, we combined two distinct data sources. 
+
+On the one hand, to analyze the climatological normals and anomalies
+conditions, we employed Historical Weather Data from Visual Crossing
+( \url{https://www.visualcrossing.com/} last accessed on 25 June
+2026), using a 30 year period (1980 - 2010 and 1992 - 2021) as a baseline\citep{WMO}.
+Beyond these baseline periods, we additionally retrieved climatological
+data up to the year 2025. The data compiles information from a range
+of authoritative sources, including national meteorological agencies,
+global climate datasets, and satellite observations. Access to the
+historical dataset required completing the registration process, after
+which we selected the data access interface, specified the region
+of interest, and defined the temporal range. Data retrieval was then
+carried out under the free access tier, which allows up to 1000 records
+per day. The procedure is generally straightforward, with the only
+notable constraint being the daily limit of 1000 data points.
+
+On the other hand, for the analysis of forest / wild fires, we relied
+on the open data provided by the Hellenic Fire Service ( \url{https://www.fireservice.gr/el_GR/synola-dedomenon}
+last accessed on 25 June 2026). The fire data are collected and updated
+each year by the individual fire stations responsible for reporting
+incidents. 
+
+\subsection{The dataset description}
+
+For this study, we obtained historical meteorological data for the
+period 1980 -- 2025, providing a roughly 45 year record to support
+the effects of normal and anomalous values on fire duration according.
+We additionally selected regions across different latitudes and longitudes,
+in Greece, to achieve a more comprehensive representation of the study
+areas. The selected regions of interest are: Attica, Eastern Macedonia
+and Thrace, and Crete. Before proceeding with the merging of the two
+data files, the experiments focused exclusively on forest fire incidents
+in order to maintain homogeneity in our dataset with respect to fire
+behavior characteristics. In other words, we chose to proceed with
+the following categories: (9) Burned forests, (10) Burned forest area,
+and (11) Burned grove (small forest) Table \ref{tab:Table-2-Primary-table-with}
+
+Following this refinement, the merged climatic and fire dataset for
+all regions covers the period from January 1, 2011, to December 31,
+2025, for Attica and Crete. Eastern Macedonia and Thrace covers the
+period from January 1, 2022, to December 31, 2025. Specifically, Attica
+provides 952 forest fire records, Crete provides 1.696 wildfire record
+and finally Eastern Macedonia and Thrace provides 563 forest fire
+records.
+
+The integration (data merge) of climate and wildfire-event datasets
+was performed pro-grammatically in Python using Open PyXL. A date-based
+join at daily resolution was applied per region (Attica, Crete, and
+Eastern Macedonia \& Thrace), producing unified Excel datasets that
+combine meteorological predictors from Table \ref{tab:Table-1-Primary-table-with}
+with wildfire event attributes from Table \ref{tab:Table-2-Primary-table-with}.
+
+The following Tables \ref{tab:Table-1-Primary-table-with} and \ref{tab:Table-2-Primary-table-with}
+present the primary raw features obtained from Visual Crossing and
+the Hellenic Fire Service.
+
+\begin{table}[H]
+\caption{Definition of raw climatological variables and units of measurement\label{tab:Table-1-Primary-table-with}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|}
+\hline 
+\textbf{Number} & \textbf{Data Description} & \textbf{Values}\tabularnewline
+\hline 
+\hline 
+1 & Region & Area\tabularnewline
+\hline 
+2 & Date & Year/month/day\tabularnewline
+\hline 
+3 & Temp max & °F\tabularnewline
+\hline 
+4 & Temp min & °F\tabularnewline
+\hline 
+5 & Temp & °F\tabularnewline
+\hline 
+6 & Feelslikemax & °F\tabularnewline
+\hline 
+7 & Feelslikemin & °F\tabularnewline
+\hline 
+8 & Feels like & °F\tabularnewline
+\hline 
+9 & Dew & °F\tabularnewline
+\hline 
+10 & Humidity & \%\tabularnewline
+\hline 
+11 & Precipitation & in\tabularnewline
+\hline 
+12 & Precipprob & \%\tabularnewline
+\hline 
+13 & Precipcover & \%\tabularnewline
+\hline 
+14 & Preciptype & Type(s)\tabularnewline
+\hline 
+15 & Snow & in\tabularnewline
+\hline 
+16 & Snow depth & in\tabularnewline
+\hline 
+17 & Wind gust & mph\tabularnewline
+\hline 
+18 & Windspeed & mph\tabularnewline
+\hline 
+19 & Winddir & (\textdegree)\tabularnewline
+\hline 
+20 & Sea level & mb\tabularnewline
+\hline 
+21 & Cloud cover & \%\tabularnewline
+\hline 
+22 & Visibility & mi\tabularnewline
+\hline 
+23 & Solar radiation & (W/m\texttwosuperior )\tabularnewline
+\hline 
+24 & Solar energy & (MJ/m\texttwosuperior )\tabularnewline
+\hline 
+25 & Uvindex & (0-10)\tabularnewline
+\hline 
+26 & Severisk & (0-100)\tabularnewline
+\hline 
+27 & Sunrise & time\tabularnewline
+\hline 
+28 & Sunset & time\tabularnewline
+\hline 
+29 & Moon phase & (0-1)\tabularnewline
+\hline 
+30 & Conditions & general observations\tabularnewline
+\hline 
+31 & Description & general observations day/night\tabularnewline
+\hline 
+32 & Icon & summarized observations\tabularnewline
+\hline 
+33 & Stations & Code for stations\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+\begin{table}[H]
+\caption{Raw wildfire incident data (Hellenic Fire Service)\label{tab:Table-2-Primary-table-with}}
+
+\begin{centering}
+\begin{tabular}{|c|c|}
+\hline 
+\textbf{Number} & \textbf{Data description}\tabularnewline
+\hline 
+\hline 
+1 & Fire department\tabularnewline
+\hline 
+2 & Forest department\tabularnewline
+\hline 
+3 & Location\tabularnewline
+\hline 
+4 & Region\tabularnewline
+\hline 
+5 & Date of fire ignition\tabularnewline
+\hline 
+6 & Time of fire ignition\tabularnewline
+\hline 
+7 & Extinguishment date\tabularnewline
+\hline 
+8 & Extinguishment time\tabularnewline
+\hline 
+9 & Burned forests\tabularnewline
+\hline 
+10 & Burned forest area\tabularnewline
+\hline 
+11 & Burned grove (small forest)\tabularnewline
+\hline 
+12 & Burned Grassland\tabularnewline
+\hline 
+13 & Burned swamps\tabularnewline
+\hline 
+14 & Burned agricultural \tabularnewline
+\hline 
+15 & Burned crops\tabularnewline
+\hline 
+16 & Burned garbage dumps\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+Accordingly, we created three new datasets, as in Table \ref{tab:Modified_data_all_region(-climat}
+one for each study region. Each region was analyzed using its own
+climatological baseline, derived from the corresponding 30-year dataset.
+These datasets were classified into climatological normal and anomalous
+conditions according to their long term monthly distributions. Subsequently,
+we incorporated the contemporary meteorological conditions present
+at the time of wildfire ignition, together with the operational firefighting
+data recorded during suppression activities. 
+
+This binary target Burned\_area, was derived exclusively from the
+Hellenic Fire Service fields: (9) Burned forests, (10) Burned forest
+area, (11) Burned grove (small forest), as in Table \ref{tab:Table-2-Primary-table-with}.
+For each event, the values in these three fields were summed, events
+with a total of at least 50 stremmata (5 ha) were assigned to class
+1, while events with a total below 50 stremmata were assigned to class
+0. The climatological indicators and fire\_duration class were not
+used to calculate this target. The resulting regional datasets therefore
+contain the derived climatological indicators and the burned-area
+class used as the machine-learning target. Fire-duration class is
+retained for the separate descriptive analyses reported in Tables
+\ref{tab:Attica_Influence_Values}, \ref{tab:Crete_Influence_Value}, and \ref{tab:Macedonia_Influence_Values}.
+It is not part of the burned-area target definition.
+
+\begin{table}[H]
+\caption{Derived classification variables for climatic anomalies and fire duration,
+by region\label{tab:Modified_data_all_region(-climat}}
+
+\begin{centering}
+\begin{tabular}{|c|c|}
+\hline 
+\textbf{Number } & \textbf{Features }\tabularnewline
+\hline 
+\hline 
+1 & Class\_temp\_anomaly (0/1)\tabularnewline
+\hline 
+2 & Class\_high\_heat\_anomaly (0/1)\tabularnewline
+\hline 
+3 & Class\_low\_heat\_anomaly (0/1)\tabularnewline
+\hline 
+4 & Class\_humidity\_anomaly (0/1)\tabularnewline
+\hline 
+5 & Class\_high\_humidity\_anomaly (0/1)\tabularnewline
+\hline 
+6 & Class\_low\_humidity\_anomaly (0/1)\tabularnewline
+\hline 
+7 & Class\_windspeed\_anomaly (0/1)\tabularnewline
+\hline 
+8 & Class\_high\_windspeed\_anomaly (0/1)\tabularnewline
+\hline 
+9 & Class\_low\_windspeed\_anomaly (0/1)\tabularnewline
+\hline 
+10 & \_class (0/1)\tabularnewline
+\hline 
+11 & Burned\_area (0/1)\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+
+\subsubsection{Thresholds-Based Classification of Fire Duration and Climatological
+Values{\large\label{subsec:Thresholds-Based-Classification-}}}
+
+Defining the duration threshold for long duration forest fires. In
+the Greek context, this threshold is set at 360 minutes, since if
+a wildfire is not brought under control within the first few hours,
+it tends to spread rapidly beyond containment and may continue burning
+for several days \citep{Tsoulos fires}. Accordingly, when the wildfire
+duration is up to 360 minutes, it is assigned to (class\,0), whereas
+duration of 361 minutes and above are assigned to the long duration,
+(class 1). The thresholds used for the binary classification of climatological
+anomalies were defined separately for each study region, according
+to its specific climatological conditions. For Attica and Crete, the
+reference period was 1980--2010, while for Eastern Macedonia and
+Thrace the reference period was 1992--2021, due to the availability
+of historical records. For each region, monthly climatological reference
+values were calculated by averaging the corresponding meteorological
+values for each calendar month within the baseline period. For example,
+the January reference value was obtained by averaging all January
+observations across the 30-year reference period, and the same procedure
+was applied to all other months.
+
+The resulting regional monthly reference values were used as the baseline
+thresholds for temperature, humidity, and wind speed. These threshold
+values are reported in detail in Tables \ref{tab:Attica-Baseline-(1980}, \ref{tab:Crete-Baseline-1980}, and \ref{tab:Eastern-Macedonia-Thrace}.
+For each fire event, the observed meteorological value was compared
+with the corresponding monthly reference value of the same region.
+A binary anomaly indicator was then assigned to whether the observed
+value differed from this reference threshold: a value of 1 indicated
+a deviation from the monthly reference value, whereas a value of 0
+indicated no deviation according to the predefined classification
+rule. 
+
+To further characterize the direction of the anomaly, two additional
+binary indicators were generated for each meteorological variable.
+The high-temperature, high-humidity, and high-wind-speed classes were
+assigned a value of 1 when the observed value was greater than the
+corresponding monthly reference value. The low-temperature, low-humidity,
+and low-wind-speed classes were assigned a value of 1 when the observed
+value was lower than the corresponding monthly reference value, otherwise,
+these indicators were assigned a value of 0. This procedure was applied
+separately to temperature, humidity, and wind speed for each region.
+Thus, the binary variables do not represent fixed universal thresholds,
+but region- and month-specific classifications based on the climatological
+reference values of each study area.
+
+\subsubsection{Post-Baseline Sensitivity Analysis Using Fire-Duration Class\label{subsec:Post-Baseline-Sensitivity-Analys}}
+
+To examine the robustness of the analysis beyond the climatological
+reference periods, an additional post-baseline sensitivity analysis
+was conducted in subsection \ref{subsec:Regional-Climatological-Variatio}.
+The analysis used the 2011--2025 observations for Attica and Crete
+and the 2022--2025 observations for Eastern Macedonia and Thrace.
+Specifically, Attica provides 952 records, Crete provides 1.696 records
+and finally Eastern Macedonia and Thrace provides 563 records. The
+three climatic anomaly classes, namely humidity, wind-speed, and temperature
+anomaly classes, were used as predictors, while (Fire\_duration\_class)
+was used as the outcome variable. The post-baseline datasets were
+introduced separately for the sensitivity analysis, in which (Fire\_duration\_class)
+was used as the outcome variable.
+
+\subsection{Attica Data Description\label{subsec:Attica-Data-Description}}
+
+For the region of Attica, the baseline period (1980--2010) indicated
+that the normal climatological values are those presented in the following
+Table \ref{tab:Attica-Baseline-(1980} .
+
+\begin{table}[H]
+\caption{Climatological normal (baseline) values for Attica, 1980--2010\label{tab:Attica-Baseline-(1980}}
+
+\centering{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 55.52 } & {\small 13.06} & \multirow{2}{*}{{\small 67.50 (\%)}} & \multirow{2}{*}{{\small 71.10(\%)}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 14.16 mph}{\small\par}
+
+{\small 22.78 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.45 mph}{\small\par}
+
+{\small 24.86 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 55.81 } & {\small 13.22} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 60.14 } & {\small 15.63} & \multirow{3}{*}{{\small 56.88 (\%)}} & \multirow{3}{*}{{\small 65.93 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 14.53 mph}{\small\par}
+
+{\small 23.38 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.13 mph}{\small\par}
+
+{\small 24.34 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 67.19} & {\small 19.55} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 76.69 } & {\small 24.82} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 85.68} & {\small 29.82} & \multirow{3}{*}{{\small 45.88 (\%)}} & \multirow{3}{*}{{\small 50.86 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.40 mph}{\small\par}
+
+{\small 24.78 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 16.60 mph}{\small\par}
+
+{\small 26.71 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 90.81 } & {\small 32.67} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 90.83 } & {\small 32.68} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 83.23 } & {\small 28.46} & \multirow{3}{*}{{\small 54.35 (\%)}} & \multirow{3}{*}{{\small 69.49 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 13.95 mph}{\small\par}
+
+{\small 22.45km }
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 14.89 mph}{\small\par}
+
+{\small 23.96 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 73.95 } & {\small 23.30} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 64.46 } & {\small 18.03} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 57.69 } & {\small 14.27} & {\small 67.50 (\%)} & {\small 71.10 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 14.16 mph}{\small\par}
+
+{\small 22.78 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 15.45 mph}{\small\par}
+
+{\small 24.86 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\end{table}
+
+To further examine the temporal evolution of climatological conditions
+beyond the reference period, a statistical trend analysis was conducted
+for the subsequent years 2011 to 2025. The following Table \ref{tab:Climatological-values-for}
+present the mean climatological values for these time intervals, allowing
+for the identification of variations relative to the previous climatological
+reference baseline.
+
+\begin{table}[H]
+\caption{Climatological values for Attica, 2011--2025\label{tab:Climatological-values-for}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 56.34} & {\small 13.52} & \multirow{2}{*}{{\small 70.11 (\%)}} & \multirow{2}{*}{{\small 71.20 (\%)}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.33 mph}{\small\par}
+
+{\small 19.84 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 13.47 mph}{\small\par}
+
+{\small 21.67 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 58.10} & {\small 14.50} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 62.15} & {\small 16.75} & \multirow{3}{*}{{\small 53.87 (\%)}} & \multirow{3}{*}{{\small 65.08 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 13.67 mph}{\small\par}
+
+{\small 21.99 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 13.87mph }{\small\par}
+
+{\small 22.32 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 69.38} & {\small 20.76} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 77.76} & {\small 25.42} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 86.96} & {\small 30.53} & \multirow{3}{*}{{\small 40.90 (\%)}} & \multirow{3}{*}{{\small 48.30 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 14.76 mph}{\small\par}
+
+{\small 23.75 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 17.14 mph}{\small\par}
+
+{\small 27.58 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 92.21} & {\small 33.45} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 91.38} & {\small 32.98} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 84.32} & {\small 29.06} & \multirow{3}{*}{{\small 52.27 (\%)}} & \multirow{3}{*}{{\small 69.10 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.88 mph}{\small\par}
+
+{\small 20.72 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 14.78 mph}{\small\par}
+
+{\small 23.78 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 74.46} & {\small 23.58} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 66.55} & {\small 19.19} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 59.28} & {\small 15.15} & {\small 70.11 (\%)} & {\small 71.20 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 12.33 mph}{\small\par}
+
+{\small 19.84 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 13.47 mph}{\small\par}
+
+{\small 21.67 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+By comparing the values presented in the Tables \ref{tab:Attica-Baseline-(1980} and \ref{tab:Climatological-values-for}
+for the Attica region, it becomes evident that there is a mean increase
+in temperature across all months, a decrease in humidity during spring,
+summer, and autumn, and an increase in wind speed exclusively during
+the summer season. 
+
+In the following Table \ref{tab:Attica_Analytic_values-(Normal/-},
+the number of values is reported for each feature, distinguishing
+between normal and anomalous conditions.This table is presented as
+a descriptive summary of the regional anomaly-class distributions
+and serves as the basis for the subsequent cross-tabulation with fire\_duration
+class; it is separate from the machine-learning experiments, in which
+burned\_area was used as the target variable.
+
+\begin{table}[H]
+\caption{Descriptive distribution of normal vs. anomalous values per feature
+-- Attica (2000-2025)\label{tab:Attica_Analytic_values-(Normal/-}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+\textbf{Total data} & \textbf{Features } & \textbf{Normal (0)} & \textbf{Anomalous (1)}\tabularnewline
+\hline 
+\hline 
+\multirow{11}{*}{2.100} & Class\_temp\_anomaly (0/1) & 504 & 1.596\tabularnewline
+\cline{2-4}
+ & Class\_high\_heat\_anomaly (0/1) & 1.063 & 1.037\tabularnewline
+\cline{2-4}
+ & Class\_low\_heat\_anomaly (0/1) & 1.540 & 560\tabularnewline
+\cline{2-4}
+ & Class\_humidity\_anomaly (0/1) & 445 & 1.655\tabularnewline
+\cline{2-4}
+ & Class\_high\_humidity\_anomaly (0/1) & 1.666 & 434\tabularnewline
+\cline{2-4}
+ & Class\_low\_humidity\_anomaly (0/1) & 879 & 1.221\tabularnewline
+\cline{2-4}
+ & Class\_windspeed\_anomaly (0/1) & 143 & 1.957\tabularnewline
+\cline{2-4}
+ & Class\_high\_windspeed\_anomaly (0/1) & 1.123 & 977\tabularnewline
+\cline{2-4}
+ & Class\_low\_windspeed\_anomaly (0/1) & 1.120 & 980\tabularnewline
+\cline{2-4}
+ & \_class (0/1) & 1.216 & 884\tabularnewline
+\cline{2-4}
+ & Burned\_area (0/1) & 1.843 & 257\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+A detailed analysis of the descriptive distribution of each feature
+will follow on fire\_duration class (0/1), Table \ref{tab:Attica_Influence_Values}.
+For example: the descriptive distribution of the feature Class\_high\_heat\_anomaly,
+which contains 1.037 anomalous values, is summarized as follows. When
+the filter is set to (1) indicating anomalous conditions, we identify
+in the column fire\_duration class how many corresponding values are
+equal to (1), and subsequently how many are equal to (0), as shown
+in the column (Common intersection of values). The difference between
+these percentages is reported as a descriptive difference (\%) and
+should not be interpreted as a causal effect on wildfire duration.
+This analysis is separate from the machine-learning experiments, which
+use burned\_area class as the target. 
+
+\begin{table}[H]
+\caption{Descriptive cross-tabulation of climatic anomalies and fire duration
+class - Attica\label{tab:Attica_Influence_Values}}
+
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\footnotesize\textbf{Features}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Common}}{\footnotesize\par}
+
+{\footnotesize\textbf{intersection}}{\footnotesize\par}
+
+{\footnotesize\textbf{of values}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Value}}{\footnotesize\par}
+
+{\footnotesize\textbf{division}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Result}}{\footnotesize\par}
+
+{\footnotesize\textbf{expressed}}{\footnotesize\par}
+
+{\footnotesize\textbf{as}}{\footnotesize\par}
+
+{\footnotesize\textbf{a percentage}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Descriptive}}{\footnotesize\par}
+
+{\footnotesize\textbf{difference}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 656} & {\footnotesize 656/1.596} & {\footnotesize 41.10\%} & \multirow{2}{*}{{\footnotesize ( - ) 17.85\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 941} & {\footnotesize 941/1.596} & {\footnotesize 58.95\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 431} & {\footnotesize 431/1.037} & {\footnotesize 41.56\%} & \multirow{2}{*}{{\footnotesize ( - ) 16.87\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 606} & {\footnotesize 606 / 1.037} & {\footnotesize 58.43\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 225} & {\footnotesize 225 / 560} & {\footnotesize 40.18\%} & \multirow{2}{*}{{\footnotesize ( - ) 19.64\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 335} & {\footnotesize 335 / 560} & {\footnotesize 59.82\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 731} & {\footnotesize 731 / 1.655} & {\footnotesize 44.17\%} & \multirow{2}{*}{{\footnotesize ( - ) 11.66\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 924} & {\footnotesize 924 / 1.655} & {\footnotesize 55.83\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 129} & {\footnotesize 129 / 434} & {\footnotesize 29.72\%} & \multirow{2}{*}{{\footnotesize ( - ) 40.55\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 305} & {\footnotesize 305 / 434} & {\footnotesize 70.27\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 602} & {\footnotesize 602 / 1.221} & {\footnotesize 49.30\%} & \multirow{2}{*}{{\footnotesize ( - ) 1.40\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 619} & {\footnotesize 619 / 1.221} & {\footnotesize 50.69\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 820} & {\footnotesize 820 / 1.957} & {\footnotesize 41.90\%} & \multirow{2}{*}{{\footnotesize ( - ) 16.19\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.137} & {\footnotesize 1.137 / 1.957} & {\footnotesize 58.09\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 481} & {\footnotesize 481 / 977} & {\footnotesize 49.23\%} & \multirow{2}{*}{{\footnotesize ( - ) 1,53\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 496} & {\footnotesize 496 / 977} & {\footnotesize 50.76\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 339} & {\footnotesize 339 / 980} & {\footnotesize 34.59\%} & \multirow{2}{*}{{\footnotesize ( - ) 30.81\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 641} & {\footnotesize 641 / 980} & {\footnotesize 65.40\%} & \tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\end{table}
+
+Table \ref{tab:Attica_Influence_Values} presents a descriptive cross-tabulation
+of climatic anomaly indicators and fire-duration class (0/1), for
+the Attica region. The largest descriptive difference was observed
+for (Class\_high\_humidity\_anomaly) {\footnotesize ( - )} 40.55\%,
+followed by (Class\_low\_windspeed\_anomaly) 
+
+{\footnotesize ( - )} 30.81\% and (Class\_low\_heat\_anomaly) at {\footnotesize (
+- )} 19.64\%. Temperature related indicators also showed notable descriptive
+differences, including (Class\_temp\_anomaly) at {\footnotesize ( -
+)} 17.85\%, and (Class\_high\_heat\_anomaly) at {\footnotesize ( -
+)} 16.87\%. The reported percentages summarize class-conditional differences
+between groups and should not be interpreted as mechanistic ecological
+effects.
+
+\subsection{Crete Data Description\label{subsec:Crete-Data-Description}}
+
+For the region of Crete, the baseline period (1980--2010) indicated
+that the normal climatological values are those presented in the following
+Table
+
+\begin{table}[H]
+\caption{Climatological normal (baseline) values for Crete, 1980--2010\label{tab:Crete-Baseline-1980}}
+
+\centering{}{\small{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 58.83} & {\small 14.90} & \multirow{2}{*}{{\small 68.97 (\%)}} & \multirow{2}{*}{{\small 69.50 (\%)}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 18.86 mph}{\small\par}
+
+{\small 30.35 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 20.45 mph}{\small\par}
+
+{\small 32.91 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 58.62 } & {\small 14.78} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 61.72} & {\small 16.51} & \multirow{3}{*}{{\small 62.73 (\%)}} & \multirow{3}{*}{{\small 66.02 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.74 mph}{\small\par}
+
+{\small 25.33 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 18.87 mph}{\small\par}
+
+{\small 30.36 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 67.43 } & {\small 19.68} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 73.35 } & {\small 22.97} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 80.25} & {\small 26.80} & \multirow{3}{*}{{\small 58.77 (\%)}} & \multirow{3}{*}{{\small 61.72 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.92 mph}{\small\par}
+
+{\small 25.62 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 18.38 mph}{\small\par}
+
+{\small 29.57 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 83.34 } & {\small 28.52} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 83.30} & {\small 28.50} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 79.66} & {\small 26.47} & \multirow{3}{*}{{\small 64.04 (\%)}} & \multirow{3}{*}{{\small 68.83 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.75 mph}{\small\par}
+
+{\small 25.34 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 17.58 mph}{\small\par}
+
+{\small 28.29 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 74.03} & {\small 23.35} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 67.33} & {\small 19.62} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 61.66} & {\small 16.47} & {\small 68.97 (\%)} & {\small 69.50 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 18.86 mph}{\small\par}
+
+{\small 30.35 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 20.45 mph}{\small\par}
+
+{\small 32.91 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}}{\small\par}
+\end{table}
+
+The following Table \ref{tab:Climatological-values-for-1} illustrates
+the statistical trend analysis conducted for the subsequent years
+2011 to 2025, in order to provide a complete overview relative to
+the previous climatological reference baseline.
+
+\begin{table}[H]
+\caption{Climatological values for Crete, 2011--2025\label{tab:Climatological-values-for-1}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp}}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 60.14} & {\small 15.63} & \multirow{2}{*}{{\small 72.72 (\%)}} & \multirow{2}{*}{{\small 74.99(\%) }} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 17.93 mph}{\small\par}
+
+{\small 28.85 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 19.75 mph}{\small\par}
+
+{\small 31.78 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 60.87} & {\small 16.03} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 63.87} & {\small 17.70} & \multirow{3}{*}{{\small 69.01 (\%)}} & \multirow{3}{*}{{\small 70.81(\%) }} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 16.48 mph}{\small\par}
+
+{\small 26.52 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 19.43 mph}{\small\par}
+
+{\small 31.26 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 69.15} & {\small 20.63} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 75.37} & {\small 24.09} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 81.54} & {\small 27.52} & \multirow{3}{*}{{\small 65.05 (\%)}} & \multirow{3}{*}{{\small 68.22 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 16.18 mph}{\small\par}
+
+{\small 26.03 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 18.16 mph}{\small\par}
+
+{\small 29.22 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 85.51} & {\small 29.72} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 85.30} & {\small 29.61} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 81.84} & {\small 27.68} & \multirow{3}{*}{{\small 70.18 (\%)}} & \multirow{3}{*}{{\small 73.42 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 15.27 mph}{\small\par}
+
+{\small 24.57 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 16.71 mph}{\small\par}
+
+{\small 26.89 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 75.11} & {\small 23.95} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 69.58} & {\small 20.87} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 63.07} & {\small 17.26} & {\small 72.72 (\%)} & {\small 74.99 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 17.93 mph}{\small\par}
+
+{\small 28.85 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 19.75 mph}{\small\par}
+
+{\small 31.78 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+By comparing the values presented in the tables \ref{tab:Crete-Baseline-1980} and \ref{tab:Climatological-values-for-1}
+for the Crete region, it becomes evident that there is a mean increase
+in temperature across all months, along with an increase in humidity
+across all seasons, while only minor and negligible deviations are
+observed in wind speed. 
+
+In the following Table \ref{tab:Crete_Analytic_values-(Normal/-a}
+the number of values is reported for each feature, distinguishing
+between normal and anomalous conditions. This table is presented as
+a descriptive summary of the regional anomaly-class distributions
+and serves as the basis for the subsequent cross-tabulation with fire\_duration
+class; it is separate from the machine-learning experiments, in which
+burned\_area was used as the target variable.
+
+\begin{table}
+\caption{Descriptive distribution of normal vs. anomalous values per feature
+-- Crete (2000-2025)\label{tab:Crete_Analytic_values-(Normal/-a}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+\textbf{Total data} & \textbf{Features } & \textbf{Normal (0)} & \textbf{Anomalous (1)}\tabularnewline
+\hline 
+\hline 
+\multirow{11}{*}{2.893} & Class\_temp\_anomaly (0/1) & 865 & 2.028\tabularnewline
+\cline{2-4}
+ & Class\_high\_heat\_anomaly (0/1) & 1.308 & 1.585\tabularnewline
+\cline{2-4}
+ & Class\_low\_heat\_anomaly (0/1) & 2.450 & 443\tabularnewline
+\cline{2-4}
+ & Class\_humidity\_anomaly (0/1) & 396 & 2.497\tabularnewline
+\cline{2-4}
+ & Class\_high\_humidity\_anomaly (0/1) & 1.322 & 1.571\tabularnewline
+\cline{2-4}
+ & Class\_low\_humidity\_anomaly (0/1) & 1.967 & 926\tabularnewline
+\cline{2-4}
+ & Class\_windspeed\_anomaly (0/1) & 428 & 2.465\tabularnewline
+\cline{2-4}
+ & Class\_high\_windspeed\_anomaly (0/1) & 1.468 & 1.425\tabularnewline
+\cline{2-4}
+ & Class\_low\_windspeed\_anomaly (0/1) & 1.853 & 1.040\tabularnewline
+\cline{2-4}
+ & Fire\_duration\_class (0/1) & 1.568 & 1.325\tabularnewline
+\cline{2-4}
+ & Burned\_area (0/1) & 2.576 & 317\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+A detailed descriptive\textbf{ }analysis of each feature in relation
+to fire\_duration class (0/1) is presented in Table \ref{tab:Crete_Influence_Value}.
+This analysis is separate from the machine-learning experiments, which
+use burned\_area class as the target. 
+
+\begin{table}[H]
+\caption{Descriptive cross-tabulation of climatic anomalies and fire duration
+class -- Crete\label{tab:Crete_Influence_Value}}
+
+\centering{}{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\footnotesize\textbf{Features}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Common}}{\footnotesize\par}
+
+{\footnotesize\textbf{intersection}}{\footnotesize\par}
+
+{\footnotesize\textbf{of values}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Value }}{\footnotesize\par}
+
+{\footnotesize\textbf{division}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Result}}{\footnotesize\par}
+
+{\footnotesize\textbf{expressed}}{\footnotesize\par}
+
+{\footnotesize\textbf{as}}{\footnotesize\par}
+
+{\footnotesize\textbf{a percentage}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Descriptive}}{\footnotesize\par}
+
+{\footnotesize\textbf{difference}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 916} & {\footnotesize 916 / 2.028} & {\footnotesize 45.17\%} & \multirow{2}{*}{{\footnotesize ( - ) 9.66\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.112} & {\footnotesize 1.112 / 2.028} & {\footnotesize 54.83\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 761} & {\footnotesize 761 / 1.585} & {\footnotesize 48.01\%} & \multirow{2}{*}{{\footnotesize ( - ) 3.97\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 824} & {\footnotesize 824 / 1.585} & {\footnotesize 51.98\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 155} & {\footnotesize 155 / 443} & {\footnotesize 34.99\%} & \multirow{2}{*}{{\footnotesize ( - ) 30.02\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 288} & {\footnotesize 288 / 443} & {\footnotesize 65.01\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 1.138} & {\footnotesize 1.138 / 2.497} & {\footnotesize 45.57\%} & \multirow{2}{*}{{\footnotesize ( - ) 8.85\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.359} & {\footnotesize 1.359 / 2.497} & {\footnotesize 54.42\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 722} & {\footnotesize 722 / 1.571} & {\footnotesize 45.96\%} & \multirow{2}{*}{{\footnotesize ( - ) 8.09\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 849} & {\footnotesize 849 / 1.571} & {\footnotesize 54.05\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 416} & {\footnotesize 416 / 926} & {\footnotesize 44.92\%} & \multirow{2}{*}{{\footnotesize ( - ) 10.15\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 510} & {\footnotesize 510 / 926} & {\footnotesize 55.07\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 1.117} & {\footnotesize 1.117 / 2.465} & {\footnotesize 45.31\%} & \multirow{2}{*}{{\footnotesize ( - ) 9.37\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.348} & {\footnotesize 1.348 / 2.465} & {\footnotesize 54.68\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 712} & {\footnotesize 712 / 1.425} & {\footnotesize 49.96\%} & \multirow{2}{*}{{\footnotesize ( - ) 0.07\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 713} & {\footnotesize 713 / 1.425} & {\footnotesize 50.03\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 405} & {\footnotesize 405 / 1.040} & {\footnotesize 38.94\%} & \multirow{2}{*}{{\footnotesize ( - ) 22.11\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 635} & {\footnotesize 635 / 1.040} & {\footnotesize 61.05\%} & \tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\end{table}
+
+Table \ref{tab:Crete_Influence_Value} presents a descriptive cross-tabulation
+of climatic anomaly indicators and fire-duration class (0/1), for
+the Crete region. The largest descriptive difference was observed
+for (Class\_low\_heat\_anomaly) with a value of{\small{} }{\footnotesize (
+- )}{\small{} 30.02\%, followed by }(Class\_low\_windspeed\_anomaly)
+{\footnotesize ( - )} 22.11\% and (Class\_low\_humidity\_anomaly) with
+descriptive difference of {\footnotesize ( - )} 10.15\%. The reported
+percentages summarize class-conditional differences between groups
+and should not be interpreted as mechanistic ecological effects.
+
+\subsection{Eastern Macedonia \& Thrace Data Description\label{subsec:Eastern-Macedonia-=000026}}
+
+For the region of Eastern Macedonia and Thrace, the baseline period
+was (1992--2021) because climatological records for the region are
+not available prior to 1992, and the earliest data begin in 1992 rather
+than 1980, we adopted the 1992--2021 period as the baseline. Consequently,
+the normal climatological values are those presented in the following
+Table \ref{tab:Eastern-Macedonia-Thrace}. 
+
+\begin{table}[H]
+\caption{Climatological normal (baseline) values for Eastern Macedonia \& Thrace,
+1992--2021\label{tab:Eastern-Macedonia-Thrace}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp }}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp }}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 49.04} & {\small 9.46} & \multirow{2}{*}{{\small 75.45 (\%)}} & \multirow{2}{*}{{\small 77.98 (\%)}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 10.51 mph}{\small\par}
+
+{\small 16.91 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 11.71 mph}{\small\par}
+
+{\small 18.84 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 51.28} & {\small 10.71} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 55.93} & {\small 13.29} & \multirow{3}{*}{{\small 69.15 (\%)}} & \multirow{3}{*}{{\small 74.02 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 11.60 mph}{\small\par}
+
+{\small 18.66 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.71 mph}{\small\par}
+
+{\small 20.45 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 63.61} & {\small 17.56} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 73.50} & {\small 23.05} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 81.28} & {\small 27.37} & \multirow{3}{*}{{\small 62.18 (\%)}} & \multirow{3}{*}{{\small 67.14 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 10.80 mph}{\small\par}
+
+{\small 17.38 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 11.11 mph}{\small\par}
+
+{\small 17.87 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 86.04} & {\small 30.02} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 86.90} & {\small 30.05} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 78.76} & {\small 25.97} & \multirow{3}{*}{{\small 66.59 (\%)}} & \multirow{3}{*}{{\small 77.56 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 10.57 mph}{\small\par}
+
+{\small 17.01 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 11.25 mph}{\small\par}
+
+{\small 18.10 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 69.05} & {\small 20.58} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 59.74} & {\small 15.41} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 51.74} & {\small 10.96} & {\small 75.45 (\%)} & {\small 77.98 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 10.51 mph}{\small\par}
+
+{\small 16.91 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 11.71 mph}{\small\par}
+
+{\small 18.84 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+The following Table \ref{tab:Climatological-values-for-2} illustrates
+the statistical trend analysis conducted for the subsequent years
+2022 to 2025, in order to provide a complete overview relative to
+the previous climatological reference baseline.
+
+\begin{table}[H]
+\caption{Climatological values for Eastern Macedonia \& Thrace, 2022--2025\label{tab:Climatological-values-for-2}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{Month}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp }}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°F)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Temp }}{\small\par}
+
+{\small\textbf{max}}{\small\par}
+
+{\small\textbf{(°C)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{humidity}}{\small\par}
+
+{\small\textbf{start (\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(Low)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph-/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Norm\_base}}{\small\par}
+
+{\small\textbf{(High)}}{\small\par}
+
+{\small\textbf{windspeed}}{\small\par}
+
+{\small\textbf{start (mph/km)}}{\small\par}
+
+per hour
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small January} & {\small 53.07} & {\small 11.71} & \multirow{2}{*}{{\small 72.33 (\%)}} & \multirow{2}{*}{{\small 80.09 (\%)}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 9.41 mph}{\small\par}
+
+{\small 15.14 km}
+\end{cellvarwidth}} & \multirow{2}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 10.86 mph}{\small\par}
+
+{\small 17.47 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small February} & {\small 54.43} & {\small 12.46} &  &  &  & \tabularnewline
+\hline 
+{\small March} & {\small 58.81} & {\small 14.89} & \multirow{3}{*}{{\small 70.21 (\%)}} & \multirow{3}{*}{{\small 72.75 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.26 mph}{\small\par}
+
+{\small 19.73 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.7 mph}{\small\par}
+
+{\small 20.43 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small April} & {\small 66.85} & {\small 19.36} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small May} & {\small 74.01} & {\small 23.34} &  &  &  & \tabularnewline
+\hline 
+{\small June} & {\small 85.59} & {\small 29.77} & \multirow{3}{*}{{\small 60.19 (\%)}} & \multirow{3}{*}{{\small 66.06 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 11.25 mph}{\small\par}
+
+{\small 18.10 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.64 mph}{\small\par}
+
+{\small 20.34 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small July} & {\small 90.57} & {\small 32.54} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small August} & {\small 89.93} & {\small 32.18} &  &  &  & \tabularnewline
+\hline 
+{\small September} & {\small 82.07} & {\small 27.82} & \multirow{3}{*}{{\small 63.57 (\%)}} & \multirow{3}{*}{{\small 76.80 (\%)}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 10.02 mph}{\small\par}
+
+{\small 16.12 km}
+\end{cellvarwidth}} & \multirow{3}{*}{\begin{cellvarwidth}[t]
+\centering
+{\small 12.42 mph}{\small\par}
+
+{\small 19.98 km}
+\end{cellvarwidth}}\tabularnewline
+\cline{1-3}
+{\small October} & {\small 72.34} & {\small 22.41} &  &  &  & \tabularnewline
+\cline{1-3}
+{\small November} & {\small 63.80} & {\small 17.67} &  &  &  & \tabularnewline
+\hline 
+{\small December} & {\small 56.45} & {\small 13.58} & {\small 72.33 (\%)} & {\small 80.09 (\%)} & \begin{cellvarwidth}[t]
+\centering
+{\small 9.41 mph}{\small\par}
+
+{\small 15.14 km}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small 10.86 mph}{\small\par}
+
+{\small 17.47 km}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+By comparing the Tables \ref{tab:Eastern-Macedonia-Thrace} and \ref{tab:Climatological-values-for-2},
+an increase in mean temperature is observed across all seasons, a
+decrease in humidity during winter, summer, and autumn, a negligible
+increase in humidity in spring, and minor fluctuations in wind speed.
+
+In the following Table \ref{tab:Macedonia_Analytic_values-(Norma},
+the number of values is reported for each feature, distinguishing
+between normal and anomalous conditions. This table is presented as
+a descriptive summary of the regional anomaly-class distributions
+and serves as the basis for the subsequent cross-tabulation with fire\_duration
+class; it is separate from the machine-learning experiments, in which
+burned\_area was used as the target variable.
+
+\begin{table}[H]
+\caption{Descriptive distribution of normal vs. anomalous values per feature
+-- Eastern Macedonia \& Thrace (2000-2025)\label{tab:Macedonia_Analytic_values-(Norma}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+\textbf{Total data} & \textbf{Features} & \textbf{Normal (0)} & \textbf{Anomalous (1)}\tabularnewline
+\hline 
+\hline 
+\multirow{11}{*}{2.919} & Class\_temp\_anomaly (0/1) & 677 & 2.242\tabularnewline
+\cline{2-4}
+ & Class\_high\_heat\_anomaly (0/1) & 1.289 & 1.630\tabularnewline
+\cline{2-4}
+ & Class\_low\_heat\_anomaly (0/1) & 2.307 & 612\tabularnewline
+\cline{2-4}
+ & Class\_humidity\_anomaly (0/1) & 684 & 2.235\tabularnewline
+\cline{2-4}
+ & Class\_high\_humidity\_anomaly (0/1) & 2.267 & 652\tabularnewline
+\cline{2-4}
+ & Class\_low\_humidity\_anomaly (0/1) & 1.336 & 1.583\tabularnewline
+\cline{2-4}
+ & Class\_windspeed\_anomaly (0/1) & 38 & 2.881\tabularnewline
+\cline{2-4}
+ & Class\_high\_windspeed\_anomaly (0/1) & 1.514 & 1.405\tabularnewline
+\cline{2-4}
+ & Class\_low\_windspeed\_anomaly (0/1) & 1.443 & 1.476\tabularnewline
+\cline{2-4}
+ & Fire\_duration\_class (0/1) & 1.933 & 986\tabularnewline
+\cline{2-4}
+ & Burned\_area (0/1) & 2.578 & 341\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+A detailed \textbf{descriptive }analysis of each feature will follow,
+in Table \ref{tab:Macedonia_Influence_Values} in relation to fire\_duration
+class (0/1). This analysis is separate from the machine-learning experiments,
+which use burned\_area class as the target. 
+
+\begin{table}[H]
+\caption{Descriptive cross-tabulation of climatic anomalies and fire duration
+class -- Eastern Macedonia \& Thrace\label{tab:Macedonia_Influence_Values}}
+
+\centering{}{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\footnotesize\textbf{Features}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Common}}{\footnotesize\par}
+
+{\footnotesize\textbf{intersection}}{\footnotesize\par}
+
+{\footnotesize\textbf{of values}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Values}}{\footnotesize\par}
+
+{\footnotesize\textbf{division}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Result}}{\footnotesize\par}
+
+{\footnotesize\textbf{expressed}}{\footnotesize\par}
+
+{\footnotesize\textbf{as}}{\footnotesize\par}
+
+{\footnotesize\textbf{a percentage}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Descriptive}}{\footnotesize\par}
+
+{\footnotesize\textbf{difference}}{\footnotesize\par}
+
+{\footnotesize\textbf{(\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 759} & {\footnotesize 759 / 2.242} & {\footnotesize 33.85\%} & \multirow{2}{*}{{\footnotesize ( - ) 32.29\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_temp\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.483} & {\footnotesize 1.483 / 2.242} & {\footnotesize 66.14\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 594} & {\footnotesize 594 / 1.630} & {\footnotesize 36.44\%} & \multirow{2}{*}{{\footnotesize ( - ) 27.11\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.036} & {\footnotesize 1.036 / 1.630} & {\footnotesize 63.55\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 165} & {\footnotesize 165 / 612} & {\footnotesize 26.96\%} & \multirow{2}{*}{{\footnotesize ( - ) 46.07\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_heat\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 447} & {\footnotesize 447 / 612} & {\footnotesize 73.03\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 759} & {\footnotesize 759 / 2.235} & {\footnotesize 33.96\%} & \multirow{2}{*}{{\footnotesize ( - ) 32.08\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.476} & {\footnotesize 1.476 / 2.235} & {\footnotesize 66.04\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 168} & {\footnotesize 168 / 652} & {\footnotesize 25.77\%} & \multirow{2}{*}{{\footnotesize ( - ) 48.46\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 484} & {\footnotesize 484 / 652} & {\footnotesize 74.23\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 591} & {\footnotesize 591 / 1.583} & {\footnotesize 37.33\%} & \multirow{2}{*}{{\footnotesize ( - ) 25.33\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_humidity\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 992} & {\footnotesize 992 / 1.583} & {\footnotesize 62.66\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 974} & {\footnotesize 974 / 2.881} & {\footnotesize 33.81\%} & \multirow{2}{*}{{\footnotesize ( - ) 32.38\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.907} & {\footnotesize 1.907 / 2.881} & {\footnotesize 66.19\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 502} & {\footnotesize 502 / 1.405} & {\footnotesize 35.73\%} & \multirow{2}{*}{{\footnotesize ( - ) 28.54\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_high\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 903} & {\footnotesize 903 / 1.405} & {\footnotesize 64.27\%} & \tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (1)}
+\end{cellvarwidth} & {\footnotesize 472} & {\footnotesize 472 / 1.476} & {\footnotesize 31.98\%} & \multirow{2}{*}{{\footnotesize ( - ) 36.04\%}}\tabularnewline
+\cline{1-4}
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Class\_low\_windspeed\_anomaly (1) }{\footnotesize\par}
+
+{\footnotesize +}{\footnotesize\par}
+
+{\footnotesize Fire\_duration\_class (0)}
+\end{cellvarwidth} & {\footnotesize 1.004} & {\footnotesize 1.004 / 1.476} & {\footnotesize 68.02\%} & \tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\end{table}
+
+Table \ref{tab:Macedonia_Influence_Values} presents a descriptive
+cross-tabulation of climatic anomaly indicators and fire-duration
+class (0/1) for the Eastern Macedonia \& Thrace region. The largest
+descriptive difference was observed for (Class\_high\_humidity\_anomaly)
+{\footnotesize ( - )} 48.46\%, followed by (Class\_low\_heat\_anomaly)
+at {\footnotesize ( - )} 46.07\%, and (Class\_low\_windspeed\_anomaly)
+at {\footnotesize ( - )} 36.04\%. Other indicators showed notable descriptive
+differences, including (Class\_windspeed\_anomaly) at {\footnotesize (
+- )} 32.38\%, (Class\_temp\_anomaly) at {\footnotesize ( - )} 32.29\%,
+and (Class\_humidity\_anomaly) at {\footnotesize ( - )} 32.08\%. The
+reported percentages summarize class-conditional differences between
+groups and should not be interpreted as mechanistic ecological effects. 
+
+\subsubsection{Regional Climatological Variation and Preparedness\label{subsec:Regional-Climatological-Variatio} }
+
+The climatological values presented in Tables \ref{tab:Attica-Baseline-(1980}, \ref{tab:Climatological-values-for}, \ref{tab:Crete-Baseline-1980}, \ref{tab:Climatological-values-for-1}, \ref{tab:Eastern-Macedonia-Thrace}, and \ref{tab:Climatological-values-for-2}
+show that each study region has distinct climatological characteristics.
+Differences can be observed between the reference climatological values
+and the subsequent periods: 1980--2010 versus 2011--2025 for Attica
+and Crete, and 1992--2021 versus 2022--2025 for Eastern Macedonia
+and Thrace. These differences indicate that regional and temporal
+climatological conditions are not constant and should therefore be
+considered when designing seasonal wildfire-prevention strategies.
+
+The anomaly classes identify region- and month-specific departures
+from local climatological normals, while the distribution of fire\_duration
+class describes the frequency of short- and long-duration wildfire
+events in each region. Together, these indicators may support operational
+preparedness by helping authorities identify periods requiring increased
+monitoring, preventive action, and preparedness of firefighting resources.
+However, the present data do not directly determine the amount or
+location of resources required. Rather, they provide complementary
+decision-support information that could be combined with fire size,
+vegetation, terrain, accessibility, population exposure, and operational
+capacity.
+
+\section{{\large Results}\label{sec:Results}}
+
+For the purposes of our experiments, the validation of the proposed
+methodology was carried out using a combination of software tools
+and execution environments. The optimization package Optimus \citep{Optimus}
+available at \url{https://github.com/itsoulos/GlobalOptimus} (accessed
+on 10 October 2026), was used for the neural-network-based optimization
+experiments. The FC2 feature-construction method was implemented through
+Grammatical Evolution \citep{Grammatical evolution 2001,FC construct},
+using the QFc software tool \citep{QFC}, available at \url{https://github.com/itsoulos/QFc}
+(accessed on 10 October 2026). The GenClass \citep{GenClass} experiments
+were conducted using the GENCLASS framework available at \url{https://github.com/itsoulos/GenClass/}(accessed
+on 10 October 2026). The experiments involving FC2 and GenClass were
+executed in an Ubuntu environment, whereas Adam and L-BFGS neural-network
+experiments were executed from the Windows PowerShell environment.
+NEAT is a neuroevolution method that evolves both connection weights
+and the topology of a neural network through evolutionary search \citep{neat}.
+NEAT was used as a comparison method for the burned\_area classification
+task, and the corresponding experiments were executed in the Ubuntu
+environment. In addition, the experiments involving the Radial Basis
+Function (RBF) network were carried out in the Weka \citep{Weka 2016}
+environment. 
+
+To evaluate the burned\_area classification task, six methods were
+compared across the three regional datasets: a genetic-neuroevolution
+network (NEAT) \citep{neat}, a radial basis function network (RBF)
+\citep{rbf1,rbf2}, a feed-forward neural network trained with the
+Adam optimizer \citep{Adam,AdamNN}, a feed-forward neural network
+trained with the L-BFGS algorithm \citep{lbfgs}, the feature construction
+method based on grammatical evolution \citep{Grammatical Evolution}
+(FC2) \citep{Tsoulos 2022} and GenClass \citep{GenClass}. In the
+Adam and L-BFGS experiments, the same feed-forward neural-network
+setting was used, while the training differed with respect to the
+optimization algorithm. FC2 was used to generate constructed features
+from the climatological predictors, and the resulting features were
+then evaluated through neural-network classification. GenClass was
+included as an evolutionary rule-induction baseline that generates
+interpretable classification rules. 
+
+Below, the Figure \ref{fig:The_used_process_of_FC_method} illustrates
+the workflow carried out in this study, to examine associations between
+climatic characteristics and burned\_area classification target. Specifically,
+we first constructed the climatological baseline for each region,
+identifying the normal and anomalous values. Subsequently, we processed
+the data provided by the Hellenic Fire Service, focusing exclusively
+on forest area wildfires, their duration, and the day of occurrence.
+Using the ignition day as the reference point, we merged the corresponding
+meteorological records from the same calendar dates. Based on the
+baseline analysis, we then identified the climatic attributes required
+to build the dataset, defined the binary classes (0/1), and established
+the final output (target) class.
+
+Afterwards, we processed the resulting datasets using machine learning
+techniques. 
+
+\begin{figure}[H]
+\begin{raggedright}
+\includegraphics[scale=0.8]{flow_for_climate_effects}
+\par\end{raggedright}
+\caption{Workflow of the proposed methodology, from climatological baseline
+construction and merging with wildfire records, through feature and
+class definition, to model training and evaluation using machines
+learning methods.\label{fig:The_used_process_of_FC_method}}
+
+\end{figure}
+
+Table \ref{tab:basic_tbl} reports the mean classification error obtained
+by each method for Attica, Crete, and Eastern Macedonia \& Thrace,
+together with the average performance across all three regions. The
+machine-learning models were evaluated using the burned-area thresholds
+of 50 stremmata (5 ha) as the target variable. FC2, GenClass, and
+ADAM yielded similar classification errors averaged across the three
+regions: 12.18\%, 12.14\%, and 12.11\%, respectively. The difference
+between the lowest and highest average errors was only 0.07 percentage
+points. ADAM achieved the lowest regional-average classification error,
+whereas FC2 achieved the lowest error in Attica (13.76\%). In Crete,
+RBF and GenClass jointly achieved the lowest classification error
+(11.20\%). In Eastern Macedonia and Thrace , ADAM achieved the lowest
+error (11.18\%). 
+
+\begin{table}[H]
+\caption{Experimental results on the used datasets using a series of machine
+learning methods.\label{tab:basic_tbl}}
+
+\centering{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+\textbf{DATASET} & \textbf{NEAT} & \textbf{RBF} & \textbf{L-BFGS} & \textbf{FC2} &  & \textbf{ADAM}\tabularnewline
+\hline 
+\hline 
+\textbf{ATTICA} & 30.45\% & 14.70\% & 14.15\% & 13.76\% & 13.79\% & 13.90\%\tabularnewline
+\hline 
+\textbf{CRETE} & 37.01\% & 11.20\% & 11.27\% & 11.26\% & 11.20\% & 11.28\%\tabularnewline
+\hline 
+\textbf{MACEDONIA} & 20.93\% & 12.42\% & 11.80\% & 11.53\% & 11.43\% & 11.18\%\tabularnewline
+\hline 
+\textbf{AVERAGE} & 29.46\% & 12.77\% & 12.41\% & 12.18\% & 12.14\% & 12.12\%\tabularnewline
+\hline 
+\end{tabular}
+\end{table}
+
+The differences among the six methods, summarized numerically in Table
+\ref{tab:basic_tbl}, are visualized in Figure \ref{fig:Graph} to
+facilitate a direct region-by-region comparison. The chart \ref{fig:Graph}
+highlights that NEAT, exhibits substantially higher classification
+error across all three regions underlining its limited suitability
+for this task. FC2, GenClass, and ADAM yielded numerically similar
+mean classification errors across the three regions.
+
+\begin{figure}[H]
+\begin{raggedright}
+\includegraphics[scale=0.8]{allmethods}
+\par\end{raggedright}
+\caption{Graphical representation of the experimental results obtained by the
+application of various machine learning methods.\label{fig:Graph}}
+
+\end{figure}
+
+Beyond the comparison with alternative methods, we further examined
+how the number of generations used in the grammatical evolution process
+affects the classification performance. In addition, a comparative
+study was conducted for FC2, GenClass and Adam using different numbers
+of generations/ epochs. The corresponding results are reported in
+Tables \ref{tab:Experimental-results-on}, \ref{tab:Classification-error-(=000025)}, and \ref{tab:Classification-error-(=000025)-1}. 
+
+\subsection{Brief Description of the Compared Methods}
+\begin{itemize}
+\item Adam is a gradient-based optimization algorithm widely used for training
+feed- forward neural networks. In this study, it was used as a baseline
+neural-network classifier for the burned\_area classification task,
+allowing comparison with evolutionary and grammar- based approaches.
+Although the Adam-based model can be trained for a larger number of
+epochs, in the present study we evaluated its performance using 100,
+150, and 200 epochs. Adam refers to an optimization algorithm frequently
+applies in machine-learning models for early detection systems \citep{Adam tropical,Adam early}. 
+\item GenClass is an evolutionary classification framework based on Grammatical
+Evolution. It constructs classification rules in a C-like programming
+representation and searches for decision structures that optimize
+classification performance. In the present study, GenClass was used
+as an interpretable evolutionary baseline for comparison with FC2
+and the neural-network methods. GenClass has been utilized in fires
+research \citep{GenClass forest recovery,GenClass urban fires}. 
+\item The feature construction method (FC2) aims at the automatic generation
+of new features from the original climatological variables through
+Grammatical Evolution. The constructed features correspond to nonlinear
+combinations of the original predictors and are subsequently used
+for classification. In the present study, FC2 was applied to the derived
+climatological indicators in order to examine whether automatically
+constructed features can improve the classification of the burned\_area
+target. The feature construction technique has been used in forest
+fire research \citep{Tsoulos fires}. 
+\end{itemize}
+\begin{table}[H]
+
+\caption{Classification error (\%) obtained for different numbers of generations
+using two constructed features\label{tab:Experimental-results-on}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+ & \textbf{FC2 100 generations} & \textbf{FC2 150 generations} & \textbf{FC2 200 generations}\tabularnewline
+\hline 
+\hline 
+\textbf{ATTICA} & 13.76\% & 13.76\% & 14.18\%\tabularnewline
+\hline 
+\textbf{CRETE} & 11.26\% & 11.20\% & 11.49\%\tabularnewline
+\hline 
+\textbf{MACEDONIA} & 11.53\% & 11.53\% & 12.07\%\tabularnewline
+\hline 
+\textbf{Averages} & 12.18\% & 12.16\% & 12.58\%\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+Figure \ref{fig:fcGraph} illustrates the average classification error
+obtained when 100, 150, and 200 generations were employed ($FC2=100,FC2=150,FC2=200$)
+respectively. Across all three regions, only small differences were
+observed. While FC2-150 achieved the lowest average error (12.16\%)
+the improvement over FC2-100 was negligible, and performance deteriorated
+when the number of generations increased to 200 (12.58\%). These findings
+suggest that extending the evolutionary search beyond 150-200 generations
+does not yield meaningful gains in predictive performance and mainly
+increase the computational cost of the optimization process.
+
+\begin{figure}[H]
+\begin{raggedright}
+\includegraphics[scale=0.8]{fcgenerations(1)}
+\par\end{raggedright}
+\caption{Graphical representation of the average classification obtained by
+the feature construction method using a variety of values for the
+number of generations of two constructed features $\left(FC2=100,FC2=150,FC2=200\right)$.\label{fig:fcGraph}}
+\end{figure}
+
+A comparative analysis of GenClass under different generations setting
+is presented in the following Table \ref{tab:Classification-error-(=000025)}.
+While GenClass-100 achieved the lowest average error (12.14\%) the
+improvement over GenClass-150 was negligible, and performance deteriorated
+when the number of generations increased to 200 (12.15\%). These findings
+suggest that extending the evolutionary search beyond 150-200 generations
+does not yield meaningful gains in predictive performance and mainly
+increase the computational cost of the optimization process.
+
+\begin{table}[H]
+
+\caption{Classification error (\%) obtained for different generations numbers
+in GenClass \label{tab:Classification-error-(=000025)}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+ & \textbf{ 100 generations} & \textbf{ 150 generations} & \textbf{ 200 generations}\tabularnewline
+\hline 
+\hline 
+\textbf{ATTICA} & 13.79\% & 13.79\% & 13.80\%\tabularnewline
+\hline 
+\textbf{CRETE} & 11.20\% & 11.20\% & 11.20\%\tabularnewline
+\hline 
+\textbf{MACEDONIA} & 11.43\% & 11.49\% & 11.46\%\tabularnewline
+\hline 
+\textbf{Averages} & 12.14\% & 12.16\% & 12.15\%\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+Figure \ref{fig:Graphical-representation-of} illustrates the average
+classification error obtained when 100, 150, and 200 generations were
+employed ($GenClass=100,GenClass=150,GenClass=200$) respectively.
+Across all three regions, only small differences were observed.
+
+\begin{figure}[H]
+\begin{raggedright}
+\includegraphics[scale=0.8]{genclass_gen(1)}
+\par\end{raggedright}
+\caption{Graphical representation of the average classification obtained by
+GenClass using a variety of values for the number of generations ($GenClass=100,GenClass=150,GenClass=200$)
+\label{fig:Graphical-representation-of} }
+
+\end{figure}
+
+A comparative analysis of Adam under different epochs settings is
+presented in Table \ref{tab:Classification-error-(=000025)-1}. The
+results indicate only minor variation across the tested settings,
+suggesting that Adam provides stable performance for the Burned\_area
+classification task. Increasing the number of epochs beyond 100 did
+not lead to a meaningful improvement in the average classification
+error. 
+
+\begin{table}[H]
+
+\caption{Classification error (\%) obtained for different epochs numbers in
+Adam\label{tab:Classification-error-(=000025)-1}}
+
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+ & \textbf{Adam 100 epochs} & \textbf{Adam 150 epochs} & \textbf{Adam 200 epochs}\tabularnewline
+\hline 
+\hline 
+\textbf{ATTICA} & 13.90\% & 13.96\% & 14.01\%\tabularnewline
+\hline 
+\textbf{CRETE} & 11.28\% & 11.31\% & 11.26\%\tabularnewline
+\hline 
+\textbf{MACEDONIA} & 11.18\% & 11.17\% & 11.21\%\tabularnewline
+\hline 
+\textbf{Averages} & 12.12\% & 12.14\% & 12.16\%\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\end{table}
+
+Figure \ref{fig:Graphical-representation-of-1} illustrates the average
+classification error obtained when 100, 150, and 200 epochs were employed
+($Adam=100,Adam=150,Adam=200$) respectively. Across all three regions,
+only small differences were observed.
+
+\begin{figure}[H]
+
+\begin{raggedright}
+\includegraphics[scale=0.8]{adam_epochs(1)}
+\par\end{raggedright}
+\caption{Graphical representation of the average classification obtained by
+Adam using a variety of values for the number of epochs ($Adam=100,Adam=150,Adam=200$)\label{fig:Graphical-representation-of-1}}
+
+\end{figure}
+
+The results of the statistical analysis are presented graphically
+in Figure \ref{fig:stat_models}, where the mean classification error
+and standard deviation of each method are shown together with significance
+markers relative to Adam, which achieved the lowest overall mean classification
+error (12.12\%). The statistical analysis was performed on the 30
+fold-level classification errors obtained from the cross-validation
+experiments across the three regional datasets. Under this setup,
+the Friedman test indicated a statistically significant overall difference
+among the six methods $x^{2}=85.8,p<0.001$ . Post-hoc comparisons
+were then carried out using Adam as the reference method, employing
+both the paired Wilcoxon signed-rank test and the paired t-test.  
+\begin{figure}[H]
+\begin{raggedright}
+\includegraphics[scale=0.8]{statistical_analysis_figure(1)}
+\par\end{raggedright}
+\raggedright{}\caption{Mean error per method with standard deviation and statistical exploratory
+comparison relative to Adam.\label{fig:stat_models}}
+\end{figure}
+
+Table \ref{tab:stattable} summarizes the descriptive statistics,
+average ranks, and the corresponding significance outcomes. Both post-hoc
+tests consistently showed that NEAT performed significantly worse
+than Adam ($p<0.001,$). For GenClass, L-BFGS, and RBFnetwork, neither
+test detected a statistically significant difference relative to Adam\textbf{.}
+For FC2, the paired t-test did not indicate a\textbf{ }statistically
+significant difference, whereas the Wilcoxon signed-rank test suggested
+a small difference.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize\textbf{Model}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Mean}}{\footnotesize\par}
+
+{\footnotesize\textbf{Error}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{SD}}{\footnotesize\par}
+
+{\footnotesize\textbf{Error}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Min}}{\footnotesize\par}
+
+{\footnotesize\textbf{Error}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Max}}{\footnotesize\par}
+
+{\footnotesize\textbf{Error}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Avg}}{\footnotesize\par}
+
+{\footnotesize\textbf{Rank}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Mean Diff}}{\footnotesize\par}
+
+{\footnotesize\textbf{vs Adam}}
+\end{cellvarwidth} & {\footnotesize\textbf{Wilcoxon p}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Paired}}{\footnotesize\par}
+
+{\footnotesize\textbf{t\_p}}
+\end{cellvarwidth} & {\footnotesize\textbf{Significance}}\tabularnewline
+\hline 
+\hline 
+Adam & 12.12 & 1.36 & 10.71 & 14.89 & 3.81 & 0.0 & NA & NA & Control\tabularnewline
+\hline 
+GenClass & 12.14 & 1.37 & 10.65 & 14.58 & 2.85 & 0.024 & 0.0791 & 0.7274 & n.s\tabularnewline
+\hline 
+FC2 & 12.18 & 1.55 & 8.92 & 14.58 & 2.36 & 0.064 & 0.0296 & 0.7178 & n.s\tabularnewline
+\hline 
+L-BFGS & 12.40 & 1.64 & 8.92 & 15.50 & 3.10 & 0.291 & 0.7096 & 0.0853 & n.s\tabularnewline
+\hline 
+RBFnetwork & 12.77 & 2.30 & 8.92 & 16.84 & 2.86 & 0.656 & 0.7221 & 0.0559 & n.s\tabularnewline
+\hline 
+NEAT & 29.46 & 7.99 & 12.50 & 43.52 & 6.00 & 17.34 & 0.0000 & 0.0000 & {*}{*}{*}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Exploratory statistical comparison of Adam against GenClass, FC2,
+L-BFGS, RBFnetwork and NEAT based on the 30 fold-level classification
+errors obtained from the cross-validation experiments\label{tab:stattable}}
+\end{table}
+
+{\footnotesize\textit{Friedman test: chi-squared = 85.8, df = 5, p-value
+= 0.001}}{\footnotesize\par}
+
+{\footnotesize\textit{Pairwise comparisons vs. Adam (paired t-test):
+{*}{*}{*} p\textless 0.001, {*}{*} p\textless 0.01, {*} p\textless 0.05,
+n.s. = not significant}}{\footnotesize\par}
+
+These statistical comparisons should be interpreted as exploratory,
+because they are based on fold-level results derived from the repeated
+cross-validation rather than on independent external datasets. Therefore,
+they do not constitute definitive evidence of superiority, but they
+do support the conclusion that Adam, FC2, and GenClass achieved closely
+comparable performance, whereas NEAT was clearly less effective for
+the present task.
+
+\section{{\large Conclusions}\label{sec:Conclusions}}
+
+This study developed a region-specific climatological classification
+framework and evaluated burned\_area classification across three Greek
+regions, namely Attica, Eastern Macedonia \& Thrace, and Crete, using
+approximately forty five years (1980--2025) of combined climatological
+and operational fire incident data. Specifically, thirty years of
+climatological data were used as the baseline, 1980--2010 for Attica
+and Crete, and 1992--2021 for Eastern Macedonia \& Thrace, due to
+the absence of earlier historical records. Based on these data, classes
+were generated to describe climatological reference conditions for
+each season, which were then compared with the meteorological conditions
+observed during fire events from 2011 to 2025 for Attica and Crete,
+and from 2022 to 2025 for Eastern Macedonia \& Thrace. This comparison
+allowed us to identify anomalous climatological conditions and examine
+their descriptive association with forest fire duration class. 
+
+The machine-learning experiments evaluated the classification of burned\_
+area outcomes, where class 1 corresponds to incidents with a total
+burned forest-related area at least 50 stremmata (5 ha), and class
+0 to smaller events. Across the three regional datasets, Adam, GenClass,
+and FC2 achieved very similar mean classification errors, namely 12.12\%,
+12.14\% and 12.18\%, respectively, indicating comparable predictive
+performance for the Burned\_area classification task. NEAT showed
+substantially higher error rates across all regions and was the least
+effective method in the present comparison. 
+
+The descriptive analyses based on fire\_duration class were retained
+as a separate part of the study in order to summarize how climatological
+anomaly classes relate to forest-fire duration patterns in each region.
+These analyses should not be confused with the machine-learning target,
+which in the present experiments was the burned\_area class derived
+directly from Hellenic Fire Service records.
+
+The statistical comparisons of the machine-learning methods were conducted
+on ten-fold cross-validation results and should therefore be interpreted
+as exploratory rather than definitive. They support the conclusion
+that Adam, GenClass, and FC2 performed similarly on the available
+data, while NEAT performed clearly worse. Given that the study includes
+only three regional datasets and no external validation region, stronger
+claims regarding method superiority or generalizability would require
+further testing on additional independent datasets. 
+
+Although the study focuses on meteorological variables, both burned\_area
+and fire duration may also be influenced by vegetation type, terrain,
+accessibility, ignition location, and suppression-related factors.
+To reduce heterogeneity related to fuel type, only forest fires occurring
+in forested areas were included, with the dominant vegetation type
+being mainly pine/coniferous forest. Nevertheless, operational factors
+such as firefighting resources, personnel availability, and suppression
+strategy were not included in the present analysis. These factors
+have been examined in previous related work by the authors.
+
+\vspace{6pt}
+
+
+\authorcontributions{Conceptualization, C.K. and I.G.T.; methodology, C.K.; software,
+I.G.T.; validation, V.C.; formal analysis, V.C.; investigation, C.K.;
+resources, data curation, C.K.; writing---original draft preparation,
+C.K.; writing---review and editing, I.G.T.; visualization, V.C.;
+supervision, I.G.T.; project administration, I.G.T.; funding acquisition,
+I.G.T. All authors have read and agreed to the published version of
+the manuscript.}
+
+\funding{This research has been financed by the European Union: Next Generation
+EU through the Program Greece 2.0 National Recovery and Resilience
+Plan, under the call RESEARCH---CREATE---INNOVATE, project name
+“iCREW: Intelligent small craft simulator for advanced crew training
+using Virtual Reality techniques” (project code:TAEDK-06195).}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{The original contributions presented in this study are included in
+the article. Further inquiries can be directed to the corresponding
+author.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\begin{adjustwidth}{-\extralength}{0cm}{}
+
+
+\reftitle{References}
+\begin{thebibliography}{999}
+\bibitem{WMO}  WMO Climatological Normals. Available from: https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals
+(accessed on 16 July 2026).
+
+\bibitem{Huntingford 2019}Huntingford, C., Jeffers, E. S., Bonsall,
+M. B., Christensen, H. M., Lees, T., \& Yang, H. Machine learning
+and artificial intelligence to aid climate change research and preparedness.
+Environmental Research Letters, 2019. 14(12), 124007.
+
+\bibitem{NASA 2023} NASA. Wildfires and Climate Change. Available
+from: https://science.nasa.gov/earth/explore/wildfires-and-climate-change/
+(accessed on 4 March 2026).
+
+\bibitem{National Geographic}  National Geographic. Science. Available
+from: https://www.nationalgeographic.com/science/article/climate-change-los-angeles-fire-wildfire
+(accessed on 5 March 2026).
+
+\bibitem{European Civil Protection} European Civil Protection and
+Humanitarian Aid Operations. Wildfires. Available from: https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection/wildfires\_en
+(accessed on 5 March 2026).
+
+\bibitem{Flannigan et al.} Flannigan, M. D., \& Harrington, J. B.
+(1988). A study of the relation of meteorological variables to monthly
+provincial area burned by wildfire in Canada (1953--80). Journal
+of Applied Meteorology (1988-2005), 441-452.
+
+\bibitem{Swetnam 1993} Swetnam, T. W. (1993). Fire history and climate
+change in giant sequoia groves. Science, 262(5135), 885-889.
+
+\bibitem{Stocs et al.} Stocks, B. J., Fosberg, M. A., Lynham, T.
+J., Mearns, L., Wotton, B. M., Yang, Q., ... \& McKenney, D. W. (1998).
+Climate change and forest fire potential in Russian and Canadian boreal
+forests. Climatic change, 38(1), 1-13.
+
+\bibitem{Dale et al.} Dale, V. H., Joyce, L. A., McNulty, S., Neilson,
+R. P., Ayres, M. P., Flannigan, M. D., ... \& Wotton, B. M. (2001).
+Climate change and forest disturbances: climate change can affect
+forests by altering the frequency, intensity, duration, and timing
+of fire, drought, introduced species, insect and pathogen outbreaks,
+hurricanes, windstorms, ice storms, or landslides. BioScience, 51(9),
+723-734.
+
+\bibitem{Flannigan 2000} Flannigan, M. D., Stocks, B. J., \& Wotton,
+B. M. (2000). Climate change and forest fires. Science of the total
+environment, 262(3), 221-229.
+
+\bibitem{Flannigan 2006} Flannigan, M. D., Amiro, B. D., Logan, K.
+A., Stocks, B. J., \& Wotton, B. M. (2006). Forest fires and climate
+change in the 21st century. Mitigation and adaptation strategies for
+global change, 11(4), 847-859.
+
+\bibitem{Giannakopoulos 2011} Giannakopoulos, C., Kostopoulou, E.,
+Varotsos, K. V., Tziotziou, K., \& Plitharas, A. An integrated assessment
+of climate change impacts for Greece in the near future. Regional
+Environmental Change, 2011. 11(4), 829-843.
+
+\bibitem{Moritz et al.} Moritz, M. A., Parisien, M. A., Batllori,
+E., Krawchuk, M. A., Van Dorn, J., Ganz, D. J., \& Hayhoe, K. (2012).
+Climate change and disruptions to global fire activity. Ecosphere,
+3(6), 1-22.
+
+\bibitem{De Rigo}De Rigo, D., Libertà, G., Durrant, T. H., Vivancos,
+T. A., \& San-Miguel-Ayanz, J. (2017). Forest fire danger extremes
+in Europe under climate change: variability and uncertainty (Doctoral
+dissertation, Publications Office of the European Union).
+
+\bibitem{Di Virgilio 2019} Di Virgilio, G., Evans, J. P., Blake,
+S. A., Armstrong, M., Dowdy, A. J., Sharples, J., \& McRae, R. (2019).
+Climate change increases the potential for extreme wildfires. Geophysical
+research letters, 46(14), 8517-8526.
+
+\bibitem{Jones} Jones, M. W., Smith, A., Betts, R., Canadell, J.
+G., Prentice, I. C., \& Le Quéré, C. (2020). Climate change increases
+the risk of wildfires.
+
+\bibitem{Jones 2022}Jones, M. W., Abatzoglou, J. T., Veraverbeke,
+S., Andela, N., Lasslop, G., Forkel, M., ... \& Le Quéré, C. (2022).
+Global and regional trends and drivers of fire under climate change.
+Reviews of Geophysics, 60(3), e2020RG000726.
+
+\bibitem{Jones 2024} Jones, M. W., Veraverbeke, S., Andela, N., Doerr,
+S. H., Kolden, C., Mataveli, G., ... \& Abatzoglou, J. T. (2024).
+Global rise in forest fire emissions linked to climate change in the
+extratropics. Science, 386(6719), eadl5889.
+
+\bibitem{Huang 2025} Huang, K., Wu, X., Zhang, L., Geng, H., \& Qu,
+Y. (2025). Increasing risk of global forest loss from extreme wildfires
+under climate change. International Journal of Digital Earth, 18(1),
+2483982.
+
+\bibitem{Forest Research} Forest Research.Climate change/Risks. Available
+from: https://www.forestresearch.gov.uk/climate-change/risks/wildfire/
+(accessed on 4 March 2026).
+
+\bibitem{Optimus} Tsoulos, I. G., Charilogis, V., Kyrou, G., Stavrou,
+V. N., \& Tzallas, A. (2025). OPTIMUS: A Multidimensional Global Optimization
+Package. Journal of Open Source Software, 10(108), 7584.
+
+\bibitem{Grammatical evolution 2001} O'Neill, M., \& Ryan, C. (2001).
+Grammatical evolution. IEEE Transactions on Evolutionary Computation,
+5(4), 349-358.
+
+\bibitem{FC construct} Tsoulos, I., Gavrilis, D., \& Glavas, E. (2008).
+Neural network construction and training using grammatical evolution.
+Neurocomputing, 72(1-3), 269-277.
+
+\bibitem{QFC} Tsoulos, I. G. (2022). QFC: A Parallel Software Tool
+for Feature Construction, Based on Grammatical Evolution. Algorithms,
+15(8), 295.
+
+\bibitem{Weka 2016} Frank, E., Hall, M. A., \& Witten, I. H. (2016).
+The WEKA Workbench. Online Appendix for\textquotedbl{} Data Mining:
+Practical Machine Learning Tools and Techniques\textquotedbl .
+
+\bibitem{Tsoulos 2022} Tsoulos, I. G. (2022). Constructing Features
+Using a Hybrid Genetic Algorithm. Signals, 3(2), 174-188.
+
+\bibitem{Tsoulos fires} Kopitsa, C., Tsoulos, I. G., Miltiadous,
+A., \& Charilogis, V. (2025). Predicting the Forest Fire Duration
+Enriched with Meteorological Data Using Feature Construction Techniques.
+Symmetry, 17(11), 1785.
+
+\bibitem[(2025)]{neat}K. O. Stanley, R. Miikkulainen, Evolving Neural
+Networks through Augmenting Topologies, Evolutionary Computation \textbf{10},
+pp. 99-127, 2002.
+
+\bibitem[(1991)]{rbf1}J. Park and I. W. Sandberg, Universal Approximation
+Using Radial-Basis-Function Networks, Neural Computation \textbf{3},
+pp. 246-257, 1991.
+
+\bibitem{rbf2}G.A. Montazer, D. Giveki, M. Karami, H. Rastegar, Radial
+basis function neural networks: A review. Comput. Rev. J \textbf{1},
+pp. 52-74, 2018.
+
+\bibitem{Adam}D. P. Kingma, J. L. Ba, ADAM: a method for stochastic
+optimization, in: Proceedings of the 3rd International Conference
+on Learning Representations (ICLR 2015), pp. 1--15, 2015.
+
+\bibitem{AdamNN}Y. Xue, Y. Tong, F. Neri, An ensemble of differential
+evolution and Adam for training feed-forward neural networks. Information
+Sciences \textbf{608}, pp. 453-471, 2022.
+
+\bibitem{lbfgs}Liu, D. C., \& Nocedal, J. (1989). On the limited
+memory BFGS method for large scale optimization. Mathematical programming,
+45(1), 503-528.
+
+\bibitem{Grammatical Evolution} Dimitris Gavrilis, Ioannis G. Tsoulos,
+Evangelos Dermatas, Selecting and constructing features using grammatical
+evolution, Pattern Recognition Letters \textbf{29},pp. 1358-1365,
+2008. 
+
+\bibitem{GenClass} Anastasopoulos, N., Tsoulos, I. G., \& Tzallas,
+A. (2021). GenClass: A parallel tool for data classification based
+on Grammatical Evolution. SoftwareX, 16, 100830.
+
+\bibitem{Adam tropical} Truong, T. X., Nhu, V. H., Phuong, D. T.
+N., Nghi, L. T., Hung, N. N., Hoa, P. V., \& Bui, D. T. (2023). A
+new approach based on TensorFlow deep neural networks with ADAM optimizer
+and GIS for spatial prediction of forest fire danger in tropical areas.
+Remote Sensing, 15(14), 3458.
+
+\bibitem{Adam early}Rahul, M., Saketh, K. S., Sanjeet, A., \& Naik,
+N. S. (2020, November). Early detection of forest fire using deep
+learning. In 2020 IEEE region 10 conference (tencon) (pp. 1136-1140).
+IEEE
+
+\bibitem{GenClass forest recovery} Buckler, D. C. (2012). Post-fire
+forest recovery on sofa mountain in Waterton Lakes National Park,
+Alberta, Canada (Master's thesis, Youngstown State University).
+
+\bibitem{GenClass urban fires} Kopitsa, C., Tsoulos, I. G., Miltiadous,
+A., \& Charilogis, V. (2025). Predicting the damage of urban fires
+with grammatical evolution. Big Data and Cognitive Computing, 9(6),
+142.
+
+\end{thebibliography}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors' response\\
+%Reviewer 2 comments and authors' response\\
+%Reviewer 3 comments and authors' response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\PublishersNote{}
+
+\end{adjustwidth}{}
+\end{document}
