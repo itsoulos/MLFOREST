@@ -1,0 +1,2414 @@
+%% LyX 2.5.3 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[applsci,article,submit,moreauthors]{Definitions/mdpi}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{color}
+\usepackage{array}
+\usepackage{float}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{varwidth}
+\usepackage{amsbsy}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+
+\Title{Regional Classification of Strong Earthquake Clustering in Global
+Catalogs: A Combined Statistical and Machine Learning Approach}
+
+\Author{Konstantinos G. Barkas$^{1}$, Constantina Kopitsa$^{2}$, Ioannis
+G. Tsoulos $^{3,*}$ and Vasileios Charilogis$^{4}$}
+
+
+\address{$^{1}\quad$Department of Informatics and Telecommunications, University
+of Ioannina, \\
+$^{2}\quad$Department of Informatics and Telecommunications, University
+of Ioannina, \\
+$^{3}\quad$Department of Informatics and Telecommunications, University
+of Ioannina, \\
+$^{4}\quad$Department of Informatics and Telecommunications, University
+of Ioannina}
+
+
+\corres{Correspondence: itsoulos@uoi.gr}
+
+
+\abstract{Strong earthquakes (magnitude 5 and above) often do not occur alone:
+a second or third event frequently strikes the same region within
+days or weeks of the first. In this study we analyzed a global seismological
+catalogue covering more than five decades, in order to identify the
+regions where such strong earthquakes are most frequent and to measure
+how often they occur in groups (doublets, triplets or longer sequences).
+Widening the time window around each event, from a few days to several
+weeks, steadily increased the number of grouped events, which shows
+that regional seismicity is strongly clustered in time. On this basis,
+each region was assigned to one of three classes of earthquake occurrence
+probability: low, moderate or high. We then tested whether machine
+learning can reproduce this three-class regional classification using
+only the date, location, depth and magnitude of earthquakes. Eight
+models were compared. Tree-based methods, in particular Random Forest
+and XGBoost, reproduced the classification most accurately, while
+classical neural networks performed worse. A hybrid architecture combining
+a residual network with radial basis functions greatly reduced the
+error of the standalone radial basis function network. This experiment
+shows how well the classification can be reproduced; it is not an
+independent validation of future earthquake occurrence.}
+
+
+\keyword{Earthquakes; Machine learning; Neural networks; Statistical seismology}
+
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% Variable width box for table cells
+\newenvironment{cellvarwidth}[1][t]
+    {\begin{varwidth}[#1]{\linewidth}}
+    {\@finalstrut\@arstrutbox\end{varwidth}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+%  LaTeX support: latex@mdpi.com 
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+
+%=================================================================
+%\documentclass[preprints,article,submit,moreauthors]{Definitions/mdpi} 
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, investment, fclam, jintelligence, journalmedia, jrfm, jsam, languages, opermanag, peacestud, pmh, psycholint, publications, tourismhosp, youth
+
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, laws, literature, religions, risks, socsci
+
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acn, acoustics, actuators, addictions, addictprev, adhesives, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, aichem, aieng, aimater, aimed, aipa, air, aisens, aisoc, algorithms, allergies, alloys, amh, analog, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aps, aquacj, archaeolstud, architecture, arm, arthropoda, asc, asi, astronautics, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, bioresourbioprod, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, cancers, carbon, cardio, cardiogenetics, cardiovascmed, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complexities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, culture, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, dhi, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, drugreact, drylands, dynamics, earth, ebj, ecm, ecologies, edm, eesp, electricity, electrochem, electronicmat, electronics, embodiedintell, encyclopedia, endocrines, energies, eng, engproc, entomology, entropy, environments, environremediat, epidemiologia, epigenomes, esa, est, fermentation, fibers, fintech, fire, fishes, fluids, foodeng, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, freshwater, fuels, future, futureinternet, futurepharmacol, futurephys, futuretransp, galaxies, gases, gastroent, gastrointestdisord, gastronomy, gels, genes, geochem, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, germs, glacies, grainsci, grasses, green, greenhealth, gucdd, gynecolcancer, hardware, hazardousmatters, healthcare, healthcmater, hearts, hemato, hematolrep, hep, heritage, higheredu, highthroughput, horticulturae, hospitals, hydrobiology, hydrogen, hydrology, hydrometeorology, hydropower, hygiene, idr, iic, ijem, ijerph, ijgi, ijmd, ijms, ijns, ijom, ijp, ijpb, ijt, ijtm, ijtpp, ijtst, ime, immuno, industries, inflammj, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jaestheticmed, jal, japma, jcdd, jcm, jcp, jcrm, jcs, jcto, jdad, jdb, jdream, jemr, jeta, jfb, jfmk, jfth, jgbg, jgg, jimaging, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joi, joitmc, joma, jop, joptm, jor, jox, jpbi, jphytomed, jpm, jsan, jtaer, jvd, jzbg, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, lam, land, lasers, legumes, life, lights, limnolrev, lipidology, liquids, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, maritime, materials, materproc, mathematics, mca, mcb, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mollusca, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neuroimaging, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, occuphealth, oceans, ohbm, onco, optics, oral, organics, organoids, osteology, oxygen, pandemics, parasites, parasitologia, particles, pathogens, pathophysiology, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, phc, philosophies, photochem, photonics, photovoltaics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, precision, precisoncol, preprints, proceedings, processes, prosthesis, proteomes, psf, psychiatryint, psychoactives, purification, quantumrep, quaternary, qubs, radiation, rareearths, rdt, reactions, realestate, receptors, recycling, regeneration, remotesensing, reports, reprodmed, resources, rheumato, rjpm, robotics, rsee, ruminants, safety, sanpp, sca, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, shi, signals, sinusitis, siuj, skins, smartcities, smartfish, sna, societies, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stratsediment, stresses, strokerep, superintelligence, surfaces, surgeries, suschem, sustainability, sustainfoods, sustainpackag, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, toxics, toxins, tph, transplantology, transportation, traumacare, traumas, tri, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, welding, wem, wevj, wild, wind, women, world, zoonoticdis
+
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by: 
+% abstract, addendum, article, book, bookreview, briefreport, casereport, comment, commentary, communication, conferenceproceedings, correction, conferencereport, entry, expressionofconcern, extendedabstract, datadescriptor, editorial, essay, erratum, hypothesis, interestingimage, obituary, opinion, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, systematicreview, supfile, technicalnote, viewpoint, guidelines, registeredreport, tutorial
+% supfile = supplementary materials
+
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\setcounter{page}{\@firstpage}
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\hreflink{https://doi.org/}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{}
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{}
+\datepublished{}
+\usepackage{textcomp}
+\usepackage{adjustbox}
+%\datecorrected{} % For corrected papers include a "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers include a "RETRACTED: XXX" date in the original paper.
+%\doinum{} % Used for some special journals, like molbank
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, lineno, float, amsmath, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, cleveref, amsthm, hyphenat, natbib, hyperref, footmisc, url, geometry, newfloat, caption
+
+%=================================================================
+%% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+
+%=================================================================
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences:
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data:
+%\dataset{DOI number or link to the deposited data set in cases where the data set is published or set to be published separately. If the data set is submitted and will be published as a supplement to this paper in the journal Data, this field will be filled by the editors of the journal. In this case, please make sure to submit the data set as a supplement when entering your manuscript into our manuscript editorial system.}
+
+%\datasetlicense{license under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{Instead of the abstract}
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+ 
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent This is an optional section, the goal of which is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple overview allowing the reader to quickly and simply find out what the article is about and what can be cited from it. Each of these parts should be up to 2 bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What are the implications of the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+The term ``twin earthquake'' was first used in a scientific publication
+in 1904 by Charles Davison (1858 - 1940), in his article \textit{The
+Derby earthquakes of March 24th and May 3rd, 1903} \citep{Davison 1904}.
+Davison engaged more specifically with twin earthquakes in his study
+Twin Earthquakes, in which he examined the phenomenon in Great Britain
+from 1889 to 1916 \citep{Davison 1927}. Since then, the term ``twin
+earthquake'' began to be adopted within the field of seismology \citep{Ando 1975,Koto 1928}
+although twin earthquakes are difficult to explain under any theory
+of source mechanism, according to R.D. Adams \citep{Adams 1963}.
+In addition, the standard seismological convention for repeating seismic
+events occurring within the same area and temporal interval is to
+designate them as: doublets, triplets, or higher-order sequences. 
+
+A doublet (twin) earthquake is commonly defined as a pair of two earthquakes
+of similar strength that occur close to each other in both time and
+space \citep{Lay 1980,Kagan 1999,Felzer 2004,Gibowicz 2005}.
+
+Although the main characteristics of doublet earthquakes are as described
+above, researchers and scholars of the phenomenon diverge regarding
+specific details, such as the magnitude threshold, the temporal window
+of occurrence, and their spatial proximity \citep{Grimm 2022}. However,
+more recent studies have focused on examining this phenomenon, as
+it concerns not only the global seismological community but also earthquake
+prevention efforts, which may ultimately contribute to saving thousands
+of lives. 
+
+Nevertheless, deterministically isolating a mainshock from foreshocks,
+aftershocks, or true doublets remains a complex seismological challenge
+\citep{Utsu 1995,Utsu 2002}, as it heavily relies on physical assumptions
+about fault geometry and stress transfer mechanisms. While the temporal
+decay of triggered seismic sequences is classically governed by Omori's
+law\citep{Omori 1894}---and its generalized Omori-Utsu \citep{Utsu 1961}
+formulation which states that aftershock frequency decays approximately
+as a power law with elapsed time---applying deterministic declustering
+rules to separate mainshocks from secondary events often yields conflicting
+interpretations. Because different physical models often yield conflicting
+interpretations of the same sequence, purely physics-based declustering
+can introduce subjective bias into regional seismic risk assessments.
+Consequently, statistical approaches play a pivotal role in modern
+seismicity studies \citep{Utsu 2002}. More specifically, statistical
+seismology plays a significant role in the analysis of seismic sequences
+\citep{Ogata 1995}. Indeed, the occurrence of an earthquake temporarily
+increases the mathematical probability of subsequent seismic events
+occurring in close spatiotemporal proximity \citep{Ogata 1998}. The
+mathematical framework demonstrates that probabilistic forecasting
+of earthquake occurrences is achievable using point-process models
+\citep{Daley 2003}. 
+
+Building upon this statistical perspective, the present study does
+not attempt a physical or mechanical classification of individual
+earthquake interactions. Instead, it first applies a statistical data-processing
+approach to a global seismic dataset (1970-2026, M \ensuremath{\ge}
+5.0). To identify temporally adjacent events within the same region,
+a two-sided symmetrical time window of \textpm 259,200 seconds (\textpm 3
+full days), \textpm 864,000 seconds (\textpm 10 full days), and \textpm 2,592,000
+seconds (\textpm 30 full days) was applied around each seismic event.
+The empirical regional rates of multiple occurrences obtained in this
+way are then converted into three classes of earthquake occurrence
+probability, which serve as the target variable of a supervised machine-learning
+task.
+
+The novelty of this work lies in the combination of these two components
+and not in the statistical analysis alone. The statistical stage describes
+how often strong earthquakes have clustered in each region in the
+past, but it can only be repeated by searching the entire catalogue
+again around every event. The machine-learning stage addresses a different
+question: whether the regional clustering class can be learned directly
+from the basic attributes of each earthquake, namely its date, location,
+depth and magnitude. If this is possible, the clustering behavior
+of a region is shown to be encoded in these simple features, and a
+trained model could assign the corresponding class to new catalogue
+records without repeating the full window-based analysis. Unlike approaches
+that depend on physical declustering rules, this work formulates global
+regional earthquake clustering as a supervised three-class problem
+and evaluates it systematically across three temporal horizons with
+eight different classifiers, including tree-based ensembles, neural
+networks and evolutionary methods. In addition, we propose a hybrid
+TabularResNet-RBF architecture that combines residual skip connections
+with radial basis function layers. This design addresses the weakness
+of conventional radial basis function networks on structured tabular
+data and substantially narrows the performance gap between neural
+models and tree-based ensembles. Together, these elements provide
+an objective and reproducible baseline for regional seismic characterization.
+
+The remainder of this paper is structured as follows: Section \ref{sec:Materials-and-Methods}
+details the global seismic dataset, the data processing steps, the
+formulation of the three-class target variable based on empirical
+regional occurrence rates across temporal observation windows, and
+the statistical distribution of the resulting classes. Section \ref{sec:Results}
+outlines the evaluated machine-learning methodologies and presents
+the experimental results through comparative tables. Finally, Section
+\ref{sec:Discussion} addresses the interpretation of the results
+and methodological limitations, and Section \ref{sec:Conclusions}
+summarizes the main conclusions of this study. 
+
+\section{Materials and Methods\label{sec:Materials-and-Methods}}
+
+In this section, a detailed description of the datasets used as well
+as the data preprocessing steps, target class formulation, and statistical
+distribution of seismic events across temporal windows, is presented. 
+
+\subsection{Dataset and Data Preparation}
+
+For the purposes of this study, open-access data were utilized, sourced
+from the NSF Seismological Facility for the Consortium (SAGE), specifically
+through the Interactive Earthquake Browser \url{https://www.earthscope.org/app/ieb/}
+(source catalogue: USGS; last accessed 15 September 2026). The NSF
+source was selected due to its functional capabilities, besides it
+is acknowledged as a reliable data repository, having been certified
+by the CoreTrustSeal Standards and Certification Board \url{https://ds.iris.edu/}.
+Furthermore, the platform incorporates an interactive global map that
+allows users to visualize data and extract region-specific datasets
+in real time. 
+
+Consequently, we obtained historical seismological data covering the
+period from 1970 to 2026, providing an approximately 56-year global
+record that covers the entire Earth, from latitudes -90\textsuperscript{0}
+to + 90\textsuperscript{0} and longitudes -180\textsuperscript{0}
+to +180\textsuperscript{0}. The analysis of the data shows that there
+are 744 unique seismological regions, with approximately 6,566,625
+seismological events, from 1970 to September 3, 2026 that experienced
+earthquakes from 0.1 to 10.0 magnitude. In this study, we focused
+on analyzing earthquakes with magnitude of M \ensuremath{\ge} 5.0
+that recur across 618 seismological regions. The raw seismological
+data extracted contain the following variables: year, month, day,
+time, latitude, longitude, depth, magnitude, region and timestamp,
+as in Table \ref{tab:Earthquake-raw-data}. 
+\begin{table}[H]
+
+\caption{Earthquake raw data description from Interactive Earthquake Browser
+with magnitude M \ensuremath{\ge} 5.0\label{tab:Earthquake-raw-data}}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|}
+\hline 
+\textbf{Nu} & \textbf{Features} & \textbf{Values}\tabularnewline
+\hline 
+\hline 
+1 & Year & 1970-2026 (3 September)\tabularnewline
+\hline 
+2 & Month & 1-12\tabularnewline
+\hline 
+3 & Day & 1-31\tabularnewline
+\hline 
+4 & Time & 0:00:00 - 23:59:00 \tabularnewline
+\hline 
+5 & Latitude & -90\textsuperscript{0} +90\textsuperscript{0}\tabularnewline
+\hline 
+6 & Longitude & -180\textsuperscript{0} +180\textsuperscript{0}\tabularnewline
+\hline 
+7 & Depth & 0-800\tabularnewline
+\hline 
+8 & Mag & 5-10\tabularnewline
+\hline 
+9 & Region & (618) Region\tabularnewline
+\hline 
+10 & Timestamp & 6228-1788415442\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+To account for potential scaling discrepancies and prevent temporal
+features from exerting disproportionate weight in the evaluated machine
+learning models, Min-Max Normalization was performed directly within
+Microsoft Excel prior to formatting and exporting the dataset for
+experimental training. This transformation was applied consistently
+across all temporal features, including the observation year, month
+and day, linearly rescaling them to the range {[}0, 1{]} according
+to the formula: 
+\begin{center}
+{\Large
+\begin{equation}
+x_{\text{norm}}=\frac{x-x_{\min}}{x_{\max}-x_{\min}}
+\end{equation}
+}{\Large\par}
+\par\end{center}
+
+For instance: 
+\begin{itemize}
+\item \textbf{Year (1970-2026). }The earliest year in the catalog (1970)
+maps to 0, whereas the most recent year (2026) maps to 1, with intermediate
+years falling within this bounded interval (e.g., 1998 maps to approximately
+0.500).
+\item \textbf{Month (1-12). }January maps to 0, December maps to 1, with
+intermediate months falling within this bounded interval (e.g., June
+maps to approximately 0.454545455).
+\item \textbf{Day (1-31)}. The first day of the month maps to 0, whereas
+the last day maps to 1 (e.g., the 15th day maps to approximately 0.4666667). 
+\end{itemize}
+To ensure spatial data integrity and uniform feature scaling, the
+geographical coordinates (latitude and longitude) underwent a three-stage
+preprocessing procedure directly within Microsoft Excel prior to model
+training: 
+\begin{enumerate}
+\item \textbf{Boundary Validation:} Initial filtering identified coordinates
+values exceeding theoretical geographical limits (i.e., -90\textsuperscript{0},
+90\textsuperscript{0}, for latitude and -180\textsuperscript{0},
+180\textsuperscript{0} for longitude). 
+\item \textbf{Dynamic Error Correction:} Out-of-bounds values caused by
+displaced decimal points were algorithmically adjusted by applying
+a logarithm power-of-ten correction factor (Log scaling).
+\item \textbf{Linear Normalization:} Validated coordinate attributes were
+rescaled to the symmetric range {[}-1,1{]} by dividing latitude values
+by 90\textsuperscript{0} and longitude values by 180\textsuperscript{0}: 
+\end{enumerate}
+{\large
+\begin{equation}
+\text{Lat}_{\text{norm}}=\frac{\text{Latitude}}{90},\quad\text{Long}_{\text{norm}}=\frac{\text{Longitude}}{180}
+\end{equation}
+}{\large\par}
+
+This multi-pass pipeline resolved syntax discrepancies while accurately
+mapping spatial coordinates to a standardized bounded interval comparable
+to the temporal and seismic features. 
+
+To ensure uniform scaling across all input variables and mitigate
+bias towards features with larger numerical ranges, Min-Max Normalization
+was applied to both the focal depth and earthquake magnitude (intensity)
+attributes, rescaling the values to the bounded interval {[}0, 1{]}: 
+\begin{itemize}
+\item \textbf{Focal Depth}: Depth values (ranging from 0 km to 800 km) were
+normalized by dividing by the theoretical upper bound of 800 km.
+\item \textbf{Magnitude/Intensity:} Seismic magnitude values (ranging from
+5.0 to 10.0) were linearly mapped to {[}0, 1{]}.
+\end{itemize}
+The following Table \ref{tab:Modified-Earthquake-data} presents the
+structure of the feature columns after normalization. This preprocessing
+procedure was applied consistently to all three datasets used in our
+experiments. The first dataset corresponds to the \textpm 3-day window,
+the second to the \textpm 10-day window, and the third to the \textpm 30-day
+window. Each dataset uses the corresponding empirical earthquake occurrence
+probability as its target variable. 
+
+\begin{table}[H]
+\caption{Normalized input features and target variable used in the experiments\label{tab:Modified-Earthquake-data}}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|}
+\hline 
+\textbf{Nu} & \textbf{Features} & \textbf{Values}\tabularnewline
+\hline 
+\hline 
+1 & Normalization\_Year & {[}0, 1{]}\tabularnewline
+\hline 
+2 & Normalization\_Month & {[}0, 1{]}\tabularnewline
+\hline 
+3 & Normalization\_Day & {[}0, 1{]}\tabularnewline
+\hline 
+4 & Normalization\_Latitude & {[}-1, 1{]}\tabularnewline
+\hline 
+5 & Normalization\_Longitude & {[}-1, 1{]}\tabularnewline
+\hline 
+6 & Normalization\_Depth & {[}0, 1{]}\tabularnewline
+\hline 
+7 & Normalization\_Mag & {[}0, 1{]}\tabularnewline
+\hline 
+Target Class & Class\_Probability & \{0, 1, 2\}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+
+\subsection{Target Classes and Regional Clustering Across Time Windows\label{subsec:Regional-Empirical-Clustering}}
+
+The target classes were derived from the Region and Timestamp variables,
+which were used exclusively for label construction and were not included
+as predictors in any of the machine-learning experiments. For each
+of the 618 regions, all earthquakes with magnitude of M \ensuremath{\ge}
+5.0 were initially counted over the study period from 1970 to 3 September
+2026. 
+
+For each region, the occurrence of other earthquakes within predefined
+time windows of \textpm 3, \textpm 10, and \textpm 30 days was then
+determined from the corresponding spatial and temporal information.
+The empirical earthquake occurrence probability for each region and
+temporal clustering analysis, was calculated as: 
+
+\begin{equation}
+P_{h}(r)=100\frac{N_{h}(r)}{N(r)},\qquad0\leq N_{h}(r)\leq N(r),
+\end{equation}
+
+where $N(r)$ is the total number of earthquakes recorded in region
+$(r)$ and $N_{h}(r)$ is the number of these earthquakes associated
+with an event occurring within the specified time window $(h)$. 
+
+For example, 162 earthquakes of magnitude M \ensuremath{\ge} 5.0 were
+recorded in Costa Rica during the study period. Of these, 51 earthquakes
+met the \textpm 3-day criterion, 61 met the \textpm 10-day criterion,
+and 87 met the \textpm 30-day criterion. Accordingly, the estimated
+empirical occurrence probabilities were 31.48\%, 37.65\%, and 53.70\%,
+respectively. 
+
+Finally, the continuous probability estimates were transformed into
+an ordinal target variable representing low, moderate, and high occurrence
+probability. The target classes were defined as follows: 
+\begin{itemize}
+\item Class 0: 0\% - 25\% .
+\item Class 1: 25.01\% - 65\%.
+\item Class 2: 65.01\% - 100\%. 
+\end{itemize}
+This formulation ensured that the region labels and timestamps contributed
+only to target generation, thereby preventing their use as input features
+and reducing the risk of information leakage in the subsequent predictive
+experiments. 
+
+For the \textpm 3-day time window, the seismological data corresponding
+to magnitudes of M \ensuremath{\ge} 5.0 are analyzed based on two
+criteria: earthquake occurrence within the same geographic region
+and within a \textpm 3-day time window. For the purposes of the statistical
+analysis, all seismic events were first grouped by their respective
+region. Subsequently, a rolling-window search function was applied
+to detect and isolate all temporally adjacent events occurring within
+\textpm 3-days of each earthquake. Based on the resulting empirical
+occurrence ratios, the regions were categorized into three discrete
+classes (Classes 0, 1, and 2): regions with an occurrence rate between
+0\% and 25\% were assigned to Class 0, those ranging from 25.01\%
+to 65\% were categorized as Class 1, and regions exhibiting rates
+greater than 65\% were designated as Class 2. For each defined class,
+a table is presented below displaying a representative sample of 10
+indicative regions.
+
+Table \ref{tab:Regions-with-occurrence} presents a representative
+subset of the 344 regions assigned to Class 0, exhibiting empirical
+occurrence rates ranging from 0\% to 25\% within a \textpm 3-day time
+window. 
+\begin{table}[H]
+\caption{Class 0 regions (\textpm 3-day window): examples with clustering rates
+of 0--25\%.\label{tab:Regions-with-occurrence}}
+
+\centering{}\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Alberta }{\small\par}
+
+{\small Canada}
+\end{cellvarwidth} & 4 & 0 & 0\%\tabularnewline
+\hline 
+2 & {\small Sea of Okhotsk} & 84 & 4 & 4.76\%\tabularnewline
+\hline 
+3 & \begin{cellvarwidth}[t]
+\centering
+{\small Southeast of Easter }{\small\par}
+
+{\small Island}
+\end{cellvarwidth} & 268 & 26 & 9.70\%\tabularnewline
+\hline 
+4 & \begin{cellvarwidth}[t]
+\centering
+{\small Jujuy Province }{\small\par}
+
+{\small Argentina}
+\end{cellvarwidth} & 127 & 16 & 12.60\%\tabularnewline
+\hline 
+5 & {\small Crete Greece} & 141 & 26 & 18.44\%\tabularnewline
+\hline 
+6 & {\small Western Australia} & 42 & 9 & 21.43\%\tabularnewline
+\hline 
+7 & \begin{cellvarwidth}[t]
+\centering
+{\small Georgia-Armenia-Turkey }{\small\par}
+
+{\small Border Region}
+\end{cellvarwidth} & 13 & 3 & 23.08\%\tabularnewline
+\hline 
+8 & \begin{cellvarwidth}[t]
+\centering
+{\small Peru-Ecuador }{\small\par}
+
+{\small Border Region}
+\end{cellvarwidth} & 114 & 28 & 24.56\%\tabularnewline
+\hline 
+9 & {\small Leeward Islands} & 160 & 40 & 25\%\tabularnewline
+\hline 
+10 & {\small South China Sea} & 8 & 2 & 25\%\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\end{table}
+
+To compute the Clustering Probability (\%) reported in Table \ref{tab:Regions-with-occurrence},
+the number of the clustered seismic events occurring within the \textpm 3-day
+temporal window (N\textsubscript{window }) is divided by the total
+number of recorded earthquakes (N\textsubscript{total}) in that specific
+region between 1970 and 2026: 
+
+\begin{equation}
+\text{Clustering Probability (\%)}=\left(\frac{N_{\text{window}}}{N_{\text{total}}}\right)\times100
+\end{equation}
+
+For instance, in the Crete, Greece region out of 141 recorded earthquakes
+with M \ensuremath{\ge} 5.0, 26 occurred within \textpm 3-days of
+another event, yielding an empirical clustering probability of (26/141)
+{*}100 = 18.44\%. Conversely, regions such as Alberta, Canada (N\textsubscript{total}=4)
+exhibited zero temporally adjacent events within this window (0\%),
+whereas Leeward Islands (40/160) and South China Sea (2/8) reached
+the upper threshold of Class 0 at exactly 25.00\%.  In Table \ref{tab:Regions-with-occurrence}
+and in all the regional tables that follow, the column Total events
+gives N\textsubscript{total}, the column Clustered events gives N\textsubscript{window}
+for the time window of each table, and the column Rate (\%) gives
+the resulting clustering probability.
+
+Table \ref{tab:Example-of-Regions} presents a representative subset
+of the 248 regions with empirical occurrence rates ranging from 25.01\%
+to 65\% for multiple seismic events within a \textpm 3-day time window. 
+
+\begin{table}[H]
+\begin{raggedright}
+\caption{Class 1 regions (\textpm 3-day window): examples with clustering rates
+of 25.01--65\%.\label{tab:Example-of-Regions}}
+\par\end{raggedright}
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Volcano Islands Japan }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 276 & 71 & 25.73\%\tabularnewline
+\hline 
+2 & {\small Kyushu Japan} & 196 & 55 & 28.06\%\tabularnewline
+\hline 
+3 & {\small Costa Rica} & 162 & 51 & 31.48\%\tabularnewline
+\hline 
+4 & \begin{cellvarwidth}[t]
+\centering
+{\small Dodecanese Islands }{\small\par}
+
+{\small Greece}
+\end{cellvarwidth} & 87 & 28 & 32.18\%\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Kodiak Island Region }{\small\par}
+
+{\small Alaska}
+\end{cellvarwidth} & 111 & 39 & 35.14\%\tabularnewline
+\hline 
+6 & \begin{cellvarwidth}[t]
+\centering
+{\small Southern Mid-Atlantic }{\small\par}
+
+{\small Ridge}
+\end{cellvarwidth} & 686 & 277 & 40.38\%\tabularnewline
+\hline 
+7 & {\small Qinghai China} & 227 & 98 & 43.17\%\tabularnewline
+\hline 
+8 & {\small South of Fiji Islands} & 1469 & 659 & 44.86\%\tabularnewline
+\hline 
+9 & {\small Santa Cruz Islands} & 1006 & 549 & 54.57\%\tabularnewline
+\hline 
+10 & {\small Solomon Islands} & 2415 & 1566 & 64.84\%\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+Similarly, in Table \ref{tab:Example-of-Regions}, the Clustering
+Probability (\%) is determined by the ratio of seismic events occurring
+within the \textpm 3 day-temporal window (N\textsubscript{window})
+to the total number of recorded earthquakes (N\textsubscript{total})
+in each region. For instance, in the Dodecanese Islands, Greece region,
+out of 87 recorded earthquakes with M \ensuremath{\ge} 5.0, 28 occurred
+within \textpm 3-days of another event, resulting in an empirical
+clustering probability of (28/87){*}100=32.18\%. Likewise, the Solomon
+Islands region recorded 1,566 clustered events out of 2,415 total
+earthquakes, reaching the upper boundary of Class 1 with an empirical
+probability of (1,566/2,415){*}100 = 64.84\%. 
+
+Table \ref{tab:Total-Regions-with} presents a representative subset
+of the 26 regions with occurrence rates ranging from 65.01\% to 100\%
+for multiple seismic events within a \textpm 3-day time window. 
+
+\begin{table}[H]
+\caption{Class 2 regions (\textpm 3-day window): examples with clustering rates
+above 65\%.\label{tab:Total-Regions-with}}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}}\tabularnewline
+\hline 
+\hline 
+1 & {\small Trinidad} & 23 & 15 & 65.22\%\tabularnewline
+\hline 
+2 & \begin{cellvarwidth}[t]
+\centering
+{\small Off East Coast of Honshu }{\small\par}
+
+{\small Japan}
+\end{cellvarwidth} & 1149 & 803 & 69.89\%\tabularnewline
+\hline 
+3 & \begin{cellvarwidth}[t]
+\centering
+{\small Lake Maracaibo }{\small\par}
+
+{\small Venezuela}
+\end{cellvarwidth} & 3 & 2 & 66.67\%\tabularnewline
+\hline 
+4 & \begin{cellvarwidth}[t]
+\centering
+{\small Nicobar Islands India }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 559 & 403 & 72.09\%\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of Hokkaido }{\small\par}
+
+{\small Japan }
+\end{cellvarwidth} & 89 & 66 & 74.16\%\tabularnewline
+\hline 
+6 & {\small Arctic Ocean} & 10 & 8 & 80\%\tabularnewline
+\hline 
+7 & \begin{cellvarwidth}[t]
+\centering
+{\small Ukraine-Moldova-}{\small\par}
+
+{\small SW Russia }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 16 & 13 & 81.25\%\tabularnewline
+\hline 
+8 & {\small Northwestern Afghanistan} & 12 & 10 & 83.33\%\tabularnewline
+\hline 
+9 & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of Oaxaca }{\small\par}
+
+{\small Mexico}
+\end{cellvarwidth} & 3 & 3 & 100\%\tabularnewline
+\hline 
+10 & \begin{cellvarwidth}[t]
+\centering
+{\small Pribilof Islands Alaska }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 4 & 4 & 100\%\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+As shown in Table \ref{tab:Total-Regions-with}, the Off Coast of
+Oaxaca, Mexico exhibits an empirical clustering probability reaching
+100\% within the \textpm 3-day temporal window. It should be emphasized
+that this statistical finding is not intended to cause alarm, but
+rather to serve as an informational baseline that can support preparedness
+protocols, coastal community awareness, and maritime operations in
+the broader region. From a data-driven perspective, this 100\% empirical
+rate reflects the region's specific historical sample (N\textsubscript{total}
+=3), which consists of three consecutive seismic events that occurred
+within hours of each other on February 14, 1981, with magnitudes of
+M=5.0, M=5.0, and M=5.3, yielding (3/3){*}100 = 100\%. Similarly,
+the Pribilof Islands, Alaska Region displays an empirical probability
+of 100\% (4/4) {*}100 = 100\%, based on four recorded events (N\textsubscript{total}
+=4) grouped into two distinct temporal clusters: a doublet on February
+1, 2015, separated by a few hours with magnitudes of M=5.1 and M=5.3
+and a second doublet on July 4, 2022, separated by approximately 1.5
+minutes with magnitudes of M=5.4 and M=5.2. 
+
+Consistent with the preceding analysis, earthquakes with magnitude
+of M \ensuremath{\ge} 5.0 were then examined with the symmetrical
+temporal search window extended to \textpm 10 days for each study
+region. The same classification scheme was applied: based on the calculated
+empirical ratios, the regions were categorized into three discrete
+classes (Classes 0, 1, and 2). Specifically, regions with an occurrence
+rate between 0\% and 25\% were assigned to Class 0, those with rates
+ranging from 25.01\% to 65\% were classified as Class 1, and regions
+exhibiting occurrence rates greater than 65\% were designated as Class
+2.  In the tables for the \textpm 10-day and \textpm 30-day windows,
+an additional column gives the rate of the same region in the \textpm 3-day
+window, computed from the complete \textpm 3-day results, so that
+the two windows can be compared directly. When the regions of a table
+belonged to different classes in the \textpm 3-day window, two such
+columns are shown, one for each of these classes; a dash means that
+the region did not belong to that class.
+
+Three tables are presented below, each containing a representative
+sample of 10 indicative regions for the corresponding class. Table
+\ref{tab:Class-0/10-day-time} presents a representative subset of
+the 290 regions assigned to Class 0, exhibiting empirical occurrence
+rates between 0\% and 25\% within the \textpm 10-day time window.
+
+\begin{table}
+\caption{Class 0 regions (\textpm 10-day window): examples with clustering
+rates of 0--25\%, compared with the \textpm 3-day window.\label{tab:Class-0/10-day-time}}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{\textpm 3-day}}{\footnotesize\par}
+
+{\footnotesize\textbf{rate (\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Alberta}{\small\par}
+
+{\small Canada}
+\end{cellvarwidth} & 4 & 0 & 0\% & {\footnotesize 0\%}\tabularnewline
+\hline 
+2 & {\small Sea of Okhotsk} & 84 & 8 & 9.52\% & {\footnotesize 4.76\%}\tabularnewline
+\hline 
+3 & \begin{cellvarwidth}[t]
+\centering
+{\small Turkmenistan-Iran }{\small\par}
+
+{\small Border }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 25 & 3 & 12.00\% & {\footnotesize 12.00\%}\tabularnewline
+\hline 
+4 & \begin{cellvarwidth}[t]
+\centering
+{\small Eastern }{\small\par}
+
+{\small Kazakhstan}
+\end{cellvarwidth} & 184 & 30 & 16.30\% & {\footnotesize 5.43\%}\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Near Coast of Northern }{\small\par}
+
+{\small Peru}
+\end{cellvarwidth} & 117 & 22 & 18.80\% & {\footnotesize 15.38\%}\tabularnewline
+\hline 
+6 & \begin{cellvarwidth}[t]
+\centering
+{\small E. Russia-N.E. China }{\small\par}
+
+{\small Border }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 21 & 4 & 19.05\% & {\footnotesize 19.05\%}\tabularnewline
+\hline 
+7 & {\small Southern Nevada} & 94 & 20 & 21.28\% & {\footnotesize 12.77\%}\tabularnewline
+\hline 
+8 & \begin{cellvarwidth}[t]
+\centering
+{\small Georgia-Armenia-Turkey }{\small\par}
+
+{\small Border }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & 13 & 3 & 23.08\% & {\footnotesize 23.08\%}\tabularnewline
+\hline 
+9 & \begin{cellvarwidth}[t]
+\centering
+{\small Southern }{\small\par}
+
+{\small Peru}
+\end{cellvarwidth} & 144 & 35 & 24.31\% & {\footnotesize 13.89\%}\tabularnewline
+\hline 
+10 & {\small South China Sea} & 8 & 2 & 25\% & {\footnotesize 25\%}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+To ensure a direct comparison across temporal scales, we first track
+the same benchmark regions presented in Table \ref{tab:Regions-with-occurrence}
+evaluated under the \textpm 3-day window to examine how their empirical
+clustering probability evolves when extending the window to \textpm 10-days.
+Notably, Alberta, Canada (0\%), the Georgia-Armenia-Turkey Border
+Region (23.08\%), and the South China Sea (25\%) exhibit identical
+clustering probabilities under both windows, indicating that secondary
+seismic activity in these regions is predominantly concentrated within
+the \textpm 3-day interval. Conversely, the empirical clustering probability
+for the Sea of Okhotsk doubled from 4.76\% (4/84) to 9.52\% (8/84). 
+
+Regarding the remaining benchmark regions from Table \ref{tab:Regions-with-occurrence},
+their clustering probabilities increased beyond the 25\% threshold
+under the \textpm 10-day window, causing them to transition out of
+Class 0 and into higher probability classes. Consequently, the remaining
+entries in Table \ref{tab:Class-0/10-day-time} were populated by
+randomly sampling other regions that remained within the Class 0 range. 
+
+Table \ref{tab:Class-1-(10-day} presents a representative subset
+of the 255 regions assigned to Class 1, exhibiting empirical occurrence
+rates ranging from 25.01\% to 65\% for multiple seismic events within
+a \textpm 10-day time window. 
+
+\begin{table}[H]
+
+\caption{Class 1 regions (\textpm 10-day window): examples with clustering
+rates of 25.01--65\%, compared with the \textpm 3-day window.\label{tab:Class-1-(10-day}}
+
+\centering{}\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{\textpm 3-day rate (\%)}}{\footnotesize\par}
+
+{\footnotesize\textbf{Class 1}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{\textpm 3-day rate (\%)}}{\footnotesize\par}
+
+{\footnotesize\textbf{Class 0}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Chile-Argentina }{\small\par}
+
+{\small Border }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 236} & {\small 61} & {\small 25.85\%} & - & {\footnotesize 12.29\%}\tabularnewline
+\hline 
+2 & \begin{cellvarwidth}[t]
+\centering
+{\small Dodecanese}{\small\par}
+
+{\small Islands }{\small\par}
+
+{\small Greece}
+\end{cellvarwidth} & {\small 87} & {\small 31} & {\small 35.63\%} & {\footnotesize 32.18\%} & {\footnotesize -}\tabularnewline
+\hline 
+3 & {\small Costa Rica} & {\small 162} & {\small 61} & {\small 37.65\%} & {\footnotesize 31.48\%} & {\footnotesize -}\tabularnewline
+\hline 
+4 & {\small Kyushu Japan} & {\small 196} & {\small 77} & {\small 39.29\%} & {\footnotesize 28.06\%} & {\footnotesize -}\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Volcano Islands }{\small\par}
+
+{\small Japan }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 276} & {\small 120} & {\small 43.48\%} & {\footnotesize 25.73\%} & {\footnotesize -}\tabularnewline
+\hline 
+6 & {\small Qinghai China} & {\small 227} & {\small 113} & {\small 49.78\%} & {\footnotesize 43.17\%} & {\footnotesize -}\tabularnewline
+\hline 
+7 & {\small Taiwan Region } & {\small 526} & {\small 289} & {\small 54.94\%} & {\footnotesize 35.36\%} & {\footnotesize -}\tabularnewline
+\hline 
+8 & \begin{cellvarwidth}[t]
+\centering
+{\small Hokkaido Japan }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 739} & {\small 444} & {\small 60.08\%} & {\footnotesize 35.05\%} & {\footnotesize -}\tabularnewline
+\hline 
+9 & \begin{cellvarwidth}[t]
+\centering
+{\small Southern Mid-}{\small\par}
+
+{\small Atlantic}{\small\par}
+
+{\small Ridge}
+\end{cellvarwidth} & {\small 686} & {\small 429} & {\small 62.54\%} & {\footnotesize 40.38\%} & {\footnotesize -}\tabularnewline
+\hline 
+10 & \begin{cellvarwidth}[t]
+\centering
+{\small South Island }{\small\par}
+
+{\small New Zealand }
+\end{cellvarwidth} & {\small 153} & {\small 98} & {\small 64.05\%} & {\footnotesize 53.59\%} & {\footnotesize -}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Following the same comparative approach across temporal scales, we
+track benchmark regions from the initial \textpm 3-days Tables \ref{tab:Regions-with-occurrence} and \ref{tab:Example-of-Regions}
+to evaluate how their empirical clustering probability evolves when
+extending the window to \textpm 10-days. As detailed in Table \ref{tab:Class-1-(10-day},
+the Chile-Argentina Border Region---which originally belonged to
+Class 0 with a probability of 12.29\%---more than doubled its clustering
+rate to 25.85\% (61/236), thereby crossing the 25\% threshold into
+Class 1. 
+
+Furthermore, the nine regions that already belonged to Class 1 in
+the \textpm 3-day window exhibited increases in clustering probability
+while remaining below the 65\% upper boundary. For instance, the Dodecanese
+Islands Greece rose from 32.18\% to 35.63\%, Costa Rica from 31.48\%
+to 37.65\%, Kyushu Japan from 28.06\% to 39.29\%, the Volcano Islands
+Japan Region from 25.73\% to 43.48\%, and Qinghai China from 43.17\%
+to 49.78\%. Even more pronounced increases were observed in high-seismicity
+zones, with the Taiwan Region rising from 35.36\% to 54.94\%, the
+Hokkaido Japan Region surging from 35.05\% to 60.08\%, the Southern
+Mid-Atlantic Ridge increasing from 40.38\% to 62.54\%, and South Island
+New Zealand climbing from 53.59\% to 64.05\%. 
+
+Table \ref{tab:Class-2-(10-day} presents a representative subset
+of the 73 regions assigned to Class 2, exhibiting empirical occurrence
+rates ranging from 65.01\% to 100\% for multiple seismic events within
+the \textpm 10-day time window. 
+
+\begin{table}[H]
+
+\caption{Class 2 regions (\textpm 10-day window): examples with clustering
+rates above 65\%, compared with the \textpm 3-day window.\label{tab:Class-2-(10-day}}
+
+\centering{}\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{\textpm 3-day}}{\small\par}
+
+{\small\textbf{rate (\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small 1} & \begin{cellvarwidth}[t]
+\centering
+{\small Lake Maracaibo}{\small\par}
+
+{\small Venezuela}
+\end{cellvarwidth} & {\small 3} & {\small 2} & {\small 66.67\%} & {\small 66.67\%}\tabularnewline
+\hline 
+{\small 2} & {\small Trinidad} & {\small 23} & {\small 17} & {\small 73.91\%} & {\small 65.22\%}\tabularnewline
+\hline 
+{\small 3} & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of }{\small\par}
+
+{\small Hokkaido }{\small\par}
+
+{\small Japan }
+\end{cellvarwidth} & {\small 89} & {\small 67} & {\small 75.28\%} & {\small 74.16\%}\tabularnewline
+\hline 
+{\small 4} & \begin{cellvarwidth}[t]
+\centering
+{\small Nicobar Islands India }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 559} & {\small 430} & {\small 76.92\%} & {\small 72.09\%}\tabularnewline
+\hline 
+{\small 5} & \begin{cellvarwidth}[t]
+\centering
+{\small Off East Coast of }{\small\par}
+
+{\small Honshu }{\small\par}
+
+{\small Japan}
+\end{cellvarwidth} & {\small 1149} & {\small 910} & {\small 79.20\%} & {\small 69.89\%}\tabularnewline
+\hline 
+{\small 6} & {\small Arctic Ocean} & {\small 10} & {\small 8} & {\small 80\%} & {\small 80\%}\tabularnewline
+\hline 
+{\small 7} & \begin{cellvarwidth}[t]
+\centering
+{\small Ukraine-Moldova-}{\small\par}
+
+{\small SW Russia}{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 16} & {\small 13} & {\small 81.25\%} & {\small 81.25\%}\tabularnewline
+\hline 
+{\small 8} & \begin{cellvarwidth}[t]
+\centering
+{\small Northwestern }{\small\par}
+
+{\small Afghanistan}
+\end{cellvarwidth} & {\small 12} & {\small 10} & {\small 83.33\%} & {\small 83.33\%}\tabularnewline
+\hline 
+{\small 9} & \begin{cellvarwidth}[t]
+\centering
+{\small Pribilof Islands }{\small\par}
+
+{\small Alaska }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 4} & {\small 4} & {\small 100\%} & {\small 100\%}\tabularnewline
+\hline 
+{\small 10} & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of Oaxaca}{\small\par}
+
+{\small Mexico}
+\end{cellvarwidth} & {\small 3} & {\small 3} & {\small 100\%} & {\small 100\%}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\end{table}
+ 
+
+Applying the same cross-window comparison to Class 2, we track all
+ten benchmark regions from Table \ref{tab:Total-Regions-with} to
+assess how their empirical clustering probability evolves when extending
+the window to \textpm 10 days. Notably, six regions---Lake Maracaibo
+Venezuela (66.67\%), Arctic Ocean (80\%), Ukraine-Moldova-SW Russia
+Region (81.25\%), Northwestern Afghanistan (83.33\%), the Pribilof
+Islands Alaska Region (100\%), and the Off Coast of Oaxaca Mexico
+(100\%)---exhibit identical clustering probabilities under both windows,
+confirming that secondary seismic events in these areas are predominantly
+within the \textpm 3 day interval. 
+
+Conversely, the remaining four high-seismicity regions experienced
+noticeable increases under the expanded \textpm 10 day window: Trinidad
+rose from 65.22\% to 73.91\%, Off Coast of Hokkaido Japan from 74.16\%
+to 75.28\%, the Nicobar Islands India Region from 72.09\% to 76.92\%,
+and the Off East Coast of Honshu Japan from 69.89\% to 79.20\%. Finally,
+as noted above for the \textpm 3-day window, it should be reiterated
+that the 100\% empirical rates observed for the Pribilof Islands Alaska
+Region, and the Off Coast of Oaxaca Mexico do not imply inherently
+elevated seismic hazard; rather they reflect small historical sample
+sizes (N\textsubscript{total} =4) and (N\textsubscript{total} =3)
+respectively, in which all recorded events occurred in tight temporal
+clusters.
+
+Following the same analysis, earthquakes with M \ensuremath{\ge} 5.0
+were finally examined with the symmetrical temporal window extended
+to \textpm 30 days for each study region. The same classification
+scheme was applied: based on the calculated empirical clustering ratios,
+the regions were categorized into three discrete classes (Classes
+0, 1, and 2). Specifically, regions with an occurrence rate between
+0\% and 25\% were assigned to Class 0, those with rates ranging from
+25.01\% to 65\% were classified as Class 1, and regions exhibiting
+occurrence rates greater than 65\% were designated as Class 2. Three
+tables are presented below, each containing a representative sample
+of 10 indicative regions for the corresponding class. 
+
+Table \ref{tab:Class-0/30-day-time} presents a representative subset
+of the 223 regions assigned to Class 0, exhibiting empirical occurrence
+rates ranging from 0\% to 25\% for multiple seismic events within
+a \textpm 30-day time window.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Class 0 regions (\textpm 30-day window): examples with clustering
+rates of 0--25\%, compared with the \textpm 3-day window.\label{tab:Class-0/30-day-time}}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{\textpm 3-day}}{\small\par}
+
+{\small\textbf{rate (\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Alberta }{\small\par}
+
+{\small Canada}
+\end{cellvarwidth} & 4 & 0 & 0\% & 0\%\tabularnewline
+\hline 
+2 & \begin{cellvarwidth}[t]
+\centering
+{\small Primor'ye}{\small\par}
+
+{\small Russia}
+\end{cellvarwidth} & 30 & 2 & 6.67\% & 6.67\%\tabularnewline
+\hline 
+3 & {\small Svalbard Region} & 26 & 3 & 11.54\% & 11.54\%\tabularnewline
+\hline 
+4 & \begin{cellvarwidth}[t]
+\centering
+{\small Southern Yukon Territory }{\small\par}
+
+{\small Canada}
+\end{cellvarwidth} & 13 & 2 & 15.38\% & 15.38\%\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Aru Islands Region }{\small\par}
+
+{\small Indonesia}
+\end{cellvarwidth} & 70 & 13 & 18.57\% & 8.57\%\tabularnewline
+\hline 
+6 & {\small Sea of Okhotsk} & 84 & 18 & 21.43\% & 4.76\%\tabularnewline
+\hline 
+7 & {\small Ecuador } & 93 & 20 & 21.51\% & 11.83\%\tabularnewline
+\hline 
+8 & \begin{cellvarwidth}[t]
+\centering
+{\small Southeastern Siberia}{\small\par}
+
+{\small Russia}
+\end{cellvarwidth} & 22 & 5 & 22.73\% & 9.09\%\tabularnewline
+\hline 
+9 & \begin{cellvarwidth}[t]
+\centering
+{\small Western Honshu }{\small\par}
+
+{\small Japan}
+\end{cellvarwidth} & 43 & 10 & 23.26\% & 20.93\%\tabularnewline
+\hline 
+10 & {\small South China Sea} & 8 & 2 & 25\% & 25\%\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+To ensure a direct comparison across temporal scales, we track the
+same benchmark regions presented in Table \ref{tab:Regions-with-occurrence}
+evaluated under the \textpm 3-day window to examine how their empirical
+clustering probability evolves when extending the window to \textpm 30
+days, in Table \ref{tab:Class-0/30-day-time}. Notably, five regions---Alberta
+Canada (0\%), Primor'ye Russia (6.67\%), Svalbard Region (11.54\%),
+Southern Yukon Territory Canada (15.38\%) and the South China Sea
+(25\%)---maintained identical empirical clustering probabilities
+even when extending the search window to \textpm 30-days, indicating
+that secondary seismic activity in these zones is confined to the
+initial \textpm 3-day interval. Conversely, the remaining five regions
+experienced noticeable probability increases while remaining within
+the Class 0 range: Aru Islands Region Indonesia rose from 8.57\% to
+18.57\%, the Sea of Okhotsk from 4.76\% to 21.43\%, Ecuador from 11.83\%
+to 21.51\%, Southeastern Siberia Russia from 9.09\% to 22.73\% and
+Western Honshu Japan from 20.93\% to 23.26\%. 
+
+Table \ref{tab:Class-1-(30-day} presents a representative subset
+of the 251 regions assigned to Class 1, exhibiting empirical occurrence
+rates ranging from 25.01\% to 65\% for multiple seismic events within
+a \textpm 30-day time window. 
+
+\begin{table}[H]
+\caption{Class 1 regions (\textpm 30-day window): examples with clustering
+rates of 25.01--65\%, compared with the \textpm 3-day window.\label{tab:Class-1-(30-day}}
+
+\begin{centering}
+\footnotesize\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize\textbf{No}} & {\footnotesize\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Total}}{\footnotesize\par}
+
+{\footnotesize\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{Clustered}}{\footnotesize\par}
+
+{\footnotesize\textbf{events}}
+\end{cellvarwidth} & {\footnotesize\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{\textpm 3-day rate (\%)}}{\footnotesize\par}
+
+{\footnotesize\textbf{Class 1}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize\textbf{\textpm 3-day rate (\%)}}{\footnotesize\par}
+
+{\footnotesize\textbf{Class 0}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 1} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize Unimak Island}{\footnotesize\par}
+
+{\footnotesize Region }{\footnotesize\par}
+
+{\footnotesize Alaska}
+\end{cellvarwidth} & {\footnotesize 81} & {\footnotesize 22} & {\footnotesize 27.16\%} & - & {\footnotesize 9.88\%}\tabularnewline
+\hline 
+{\footnotesize 2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize Georgia-Armenia-Turkey }{\footnotesize\par}
+
+{\footnotesize Border Region}
+\end{cellvarwidth} & {\footnotesize 13} & {\footnotesize 4} & {\footnotesize 30.77\%} & - & {\footnotesize 23.08\%}\tabularnewline
+\hline 
+{\footnotesize 3} & {\footnotesize Southern Alaska} & {\footnotesize 121} & {\footnotesize 45} & {\footnotesize 37.19\%} & - & {\footnotesize 14.88\%}\tabularnewline
+\hline 
+{\footnotesize 4} & {\footnotesize Yunnan China} & {\footnotesize 96} & {\footnotesize 39} & {\footnotesize 40.63\%} & {\footnotesize 32.29\%} & {\footnotesize -}\tabularnewline
+\hline 
+{\footnotesize 5} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize Dodecanese }{\footnotesize\par}
+
+{\footnotesize Islands }{\footnotesize\par}
+
+{\footnotesize Greece}
+\end{cellvarwidth} & {\footnotesize 87} & {\footnotesize 42} & {\footnotesize 48.28\%} & {\footnotesize 32.18\%} & {\footnotesize -}\tabularnewline
+\hline 
+{\footnotesize 6} & {\footnotesize Kyushu Japan} & {\footnotesize 196} & {\footnotesize 99} & {\footnotesize 50.51\%} & {\footnotesize 28.06\%} & {\footnotesize -}\tabularnewline
+\hline 
+{\footnotesize 7} & {\footnotesize Costa Rica} & {\footnotesize 162} & {\footnotesize 87} & {\footnotesize 53.70\%} & {\footnotesize 31.48\%} & {\footnotesize -}\tabularnewline
+\hline 
+{\footnotesize 8} & {\footnotesize Southern Nevada} & {\footnotesize 94} & {\footnotesize 55} & {\footnotesize 58.51\%} & - & {\footnotesize 12.77\%}\tabularnewline
+\hline 
+{\footnotesize 9} & {\footnotesize Central Peru} & {\footnotesize 258} & {\footnotesize 162} & {\footnotesize 62.79\%} & - & {\footnotesize 13.18\%}\tabularnewline
+\hline 
+{\footnotesize 10} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize Volcano Islands}{\footnotesize\par}
+
+{\footnotesize Japan }{\footnotesize\par}
+
+{\footnotesize Region}
+\end{cellvarwidth} & {\footnotesize 276} & {\footnotesize 177} & {\footnotesize 64.13\%} & {\footnotesize 25.73\%} & {\footnotesize -}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+For comparative purposes, priority was given to tracking the benchmark
+regions listed in Table \ref{tab:Example-of-Regions} for Class 1
+under the \textpm 3-day window, thus facilitating a direct assessment
+of the effects of extending the temporal search window to \textpm 30-days.
+As detailed in Table \ref{tab:Class-1-(30-day}, five regions that
+already belonged to Class 1 in the \textpm 3-day window remained within
+Class 1 while exhibiting substantially higher empirical clustering
+probabilities: Yunnan China rose from 32.29\% to 40.63\%, the Dodecanese
+Islands Greece from 32.18\% to 48.28\%, Kyushu Japan from 28.06\%
+to 50.51\%, Costa Rica from 31.48\% to 53.70\% and the Volcano Islands
+Japan Region surged from 25.73\% to 64.13\%. 
+
+Conversely, the remaining five entries in Table \ref{tab:Class-1-(30-day}
+represent regions that transitioned upward from Class 0 in the \textpm 3-day
+window after exceeding the 25\% threshold under the expanded \textpm 30-day
+window: Unimak Island Region Alaska increased from 9.88\% to 27.16\%,
+the Georgia-Armenia-Turkey Border Region from 23.08\% to 30.77\%,
+Southern Alaska from 14.88\% to 37.19\%, Southern Nevada from 12.77\%
+to 58.51\%, and Central Peru climbed markedly from 13.18\% to 62.79\%. 
+
+Table \ref{tab:Class-2-(30-day} presents a representative subset
+of the 144 regions assigned to Class 2, exhibiting empirical occurrence
+rates ranging from 65.01\% to 100\% for multiple seismic events within
+a \textpm 30-day time window. 
+
+\begin{table}[H]
+
+\caption{Class 2 regions (\textpm 30-day window): examples with clustering
+rates above 65\%, compared with the \textpm 3-day window.\label{tab:Class-2-(30-day}}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+{\small\textbf{No}} & {\small\textbf{Region}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Total}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{Clustered}}{\small\par}
+
+{\small\textbf{events}}
+\end{cellvarwidth} & {\small\textbf{Rate (\%)}} & \begin{cellvarwidth}[t]
+\centering
+{\small\textbf{\textpm 3-day}}{\small\par}
+
+{\small\textbf{rate (\%)}}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+1 & \begin{cellvarwidth}[t]
+\centering
+{\small Lake Maracaibo }{\small\par}
+
+{\small Venezuela}
+\end{cellvarwidth} & {\small 3} & {\small 2} & {\small 66.67\%} & {\small 66.67\%}\tabularnewline
+\hline 
+2 & {\small Trinidad} & {\small 23} & {\small 17} & {\small 73.91\%} & {\small 65.22\%}\tabularnewline
+\hline 
+3 & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of Hokkaido }{\small\par}
+
+{\small Japan}
+\end{cellvarwidth} & {\small 89} & {\small 71} & {\small 79.78\%} & {\small 74.16\%}\tabularnewline
+\hline 
+4 & {\small Arctic Ocean} & {\small 10} & {\small 8} & {\small 80\%} & {\small 80\%}\tabularnewline
+\hline 
+5 & \begin{cellvarwidth}[t]
+\centering
+{\small Ukraine-Moldova-}{\small\par}
+
+{\small SW Russia }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 16} & {\small 13} & {\small 81.25\%} & {\small 81.25\%}\tabularnewline
+\hline 
+6 & \begin{cellvarwidth}[t]
+\centering
+{\small Nicobar Islands India }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 559} & {\small 475} & {\small 84.97\%} & {\small 72.09\%}\tabularnewline
+\hline 
+7 & \begin{cellvarwidth}[t]
+\centering
+{\small Off East Coast of Honshu }{\small\par}
+
+{\small Japan}
+\end{cellvarwidth} & {\small 1149} & {\small 1051} & {\small 91.47\%} & {\small 69.89\%}\tabularnewline
+\hline 
+8 & {\small Northwestern Afghanistan} & {\small 12} & {\small 11} & {\small 91.67\%} & {\small 83.33\%}\tabularnewline
+\hline 
+9 & \begin{cellvarwidth}[t]
+\centering
+{\small Off Coast of Oaxaca }{\small\par}
+
+{\small Mexico}
+\end{cellvarwidth} & {\small 3} & {\small 3} & {\small 100\%} & {\small 100\%}\tabularnewline
+\hline 
+10 & \begin{cellvarwidth}[t]
+\centering
+{\small Pribilof Islands Alaska }{\small\par}
+
+{\small Region}
+\end{cellvarwidth} & {\small 4} & {\small 4} & {\small 100\%} & {\small 100\%}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+Applying the same cross-window comparison against the \textpm 3-day
+baseline, Table \ref{tab:Total-Regions-with}, five regions---Lake
+Maracaibo Venezuela (66.67\%), the Arctic Ocean (80\%), the Ukraine-Moldova-SW
+Russia Region (81.25\%), the Off Coast of Oaxaca Mexico (100\%) and
+the Pribilof Islands Alaska Region (100\%)---maintained identical
+clustering probabilities, confirming that secondary seismic activity
+in these zones occurs exclusively within the initial \textpm 3-day
+interval. 
+
+Conversely, the remaining five benchmark regions exhibited substantial
+upward shifts under the extended \textpm 30-day window: Trinidad increased
+from 65.22\% to 73.91\%, the Off Coast of Hokkaido Japan from 74.16\%
+to 79.78\%, the Nicobar Islands India Region from 72.09\% to 84.97\%,
+Northwestern Afghanistan from 83.33\% to 91.67\%, and the Off East
+Coast of Honshu Japan surged from 69.89\% to 91.47\% (1,051/1,149).
+As previously emphasized, the 100\% empirical rates observed in the
+Off Coast of Oaxaca Mexico (N\textsubscript{total} =3) and the Pribilof
+Islands Alaska Region (N\textsubscript{total} =4) reflect small historical
+sample sizes rather than elevated seismic hazard, whereas high-seismicity
+subduction zones such as Honshu and the Nicobar Islands demonstrated
+sustained, multi-week aftershock productivity. 
+
+\section{Experiments and Results\label{sec:Results}}
+
+To evaluate our proposed methodology, we conducted experiments across
+a combination of software tools and execution environments. Specifically,
+the WEKA \citep{Weka} environment was used to implement the \textit{RBFNetwork,
+Decision Table} and \textit{Random Forest} algorithms. Furthermore,
+our experiments utilized the \textit{GENCLASS} \citep{GenClass} system,
+an open-source framework written in ANSI C++, available at \url{https://github.com/itsoulos/GenClass/}(accessed
+on 20 November 2026). \textit{GENCLASS} generates classification programs
+in a C-like syntax to categorize input data. Functioning as an evolutionary
+rule-induction approach, it relies on a genetic search mechanism to
+produce interpretable decision rules. The \textit{GENCLASS} and \textit{XGBoost}
+methods were executed in an Ubuntu environment, whereas the \textit{Adam}
+and\textit{ L-BFGS} algorithmic experiments were executed from the
+Windows PowerShell environment. Additionally, we utilized the open-source
+optimization package Optimus\citep{Optimus}(available at \url{https://github.com/itsoulos/GlobalOptimus}
+accessed on 22 November 2026) in our experiments. Specifically, this
+environment was used to train and evaluate the Multilayer Perceptron
+(MLP) \citep{MLP 2017} neural network using the Parallel Balanced
+Grey Wolf Optimizer \citep{PBGWO 2026} as the training method of
+the MLP.
+
+Each experiment was executed 30 times, using different seeds for the
+random number generator in every run.\textbf{ }For each experiment,
+a complete ten-fold cross-validation procedure was performed, resulting
+in 30 \texttimes{} 10 train-test evaluations for each algorithm and
+dataset. The average classification errors on the corresponding test
+sets were computed.
+
+\subsection{Classification Error}
+
+The experimental results demonstrated in Table \ref{tab:Experimental-results-on}
+indicate that, for this three-class classification task (classes 0,1
+and 2) evaluated across the 92,102 seismic events, the Random Forest
+classifier achieved the lowest mean classification error (4.23\%)
+and the highest overall predictive performance among all tested algorithms.
+XGBoost ranked second with a mean error rate of 6.46\%, followed closely
+by the Decision table classifier at 7.44\%. In contrast, neural-network-based
+and evolutionary approaches exhibited notably higher error rates on
+this tabular classification task, specifically L-BFGS (19.73\%), MLP
+(19.80\%), Adam (20.02\%), GenClass (24.02\%), and RBFNetwork (27.91\%).
+Nevertheless, given the suboptimal baseline performance of the RBFNetwork,
+we subsequently implemented an architectural enhancement pipeline
+incorporating ResNet \citep{ResNet 2021} techniques to improve its
+classification accuracy, as detailed in Section \ref{subsec:Computing-Environment-for}.
+
+\begin{table}[H]
+
+\caption{Experimental results on the used datasets using a series of machine
+learning methods\label{tab:Experimental-results-on}.}
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline 
+{\small Dataset} & \begin{cellvarwidth}[t]
+\centering
+{\small RBF}{\small\par}
+
+{\small Network}
+\end{cellvarwidth} & {\small GenClass} & {\small Adam} & {\small L-BFGS} & {\small MLP} & \begin{cellvarwidth}[t]
+\centering
+{\small Decision}{\small\par}
+
+{\small Table}
+\end{cellvarwidth} & {\small XGBoost} & \begin{cellvarwidth}[t]
+\centering
+{\small Random}{\small\par}
+
+{\small Forest}
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+{\small 3day} & {\small 17.27\%} & {\small 16.57\%} & {\small 14.67\%} & {\small 14.51\%} & {\small 14.50\%} & {\small 6.08\%} & {\small 5.59\%} & {\small 3.70\%}\tabularnewline
+\hline 
+{\small 10day} & {\small 40.78\%} & {\small 33.31\%} & {\small 27.17\%} & {\small 26.46\%} & {\small 26.48\%} & {\small 8.11\%} & {\small 7.09\%} & {\small 4.62\%}\tabularnewline
+\hline 
+{\small 30day} & {\small 25.67\%} & {\small 22.16\%} & {\small 18.20\%} & {\small 18.22\%} & {\small 18.42\%} & {\small 8.10\%} & {\small 6.70\%} & {\small 4.35\%}\tabularnewline
+\hline 
+{\small Average} & {\small 27.91\%} & {\small 24.02\%} & {\small 20.02\%} & {\small 19.73\%} & {\small 19.80\%} & {\small 7.44\%} & {\small 6.46\%} & {\small 4.23\%}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\end{table}
+
+To evaluate whether the observed differences in classification error
+among the eight machine learning models are statistically meaningful
+rather than attributable to chance, a non-parametric Friedman test
+was applied, revealing significant overall performance differences
+(p\textless 0.0001). Subsequent post-hoc pairwise comparisons were
+conducted using Random Forest as the reference model (control)---having
+achieved the lowest mean classification error (4.23\% \textpm 0.44\%)
+and the top average rank (1.00)---against each of the remaining seven
+models via both the paired Wilcoxon signed-rank test and the paired
+t-test. As summarized in the Table \ref{tab:Statistical-comparison-of},
+both tests confirmed that Random Forest significantly outperformed
+all competing methods (p\textless 0.0001, denoted as {*}{*}{*}).
+ In this table, Mean, SD, Min and Max refer to the classification
+error (\%), Rank is the average rank, $\Delta$RF is the difference
+in mean error from Random Forest, p (W) and p (t) are the p-values
+of the Wilcoxon and paired t-tests, and Sig. gives the significance
+level.
+
+\begin{table}[H]
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline 
+{\scriptsize Model} & {\scriptsize Mean} & {\scriptsize SD} & {\scriptsize Min} & {\scriptsize Max} & {\scriptsize Rank} & {\scriptsize$\Delta$RF} & {\scriptsize p (W)} & {\scriptsize p (t)} & {\scriptsize Sig.}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\small RBF}{\small\par}
+
+{\small Network }
+\end{cellvarwidth} & 27.91 & 9.97 & 17.19 & 42.34 & 8.00 & 23.69 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+{\small GenClass } & 24.02 & 7.25 & 15.43 & 38.38 & 7.00 & 19.79 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+{\small Adam} & 20.02 & 5.36 & 14.37 & 27.95 & 5.28 & 15.79 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+{\small L-BFGS} & 19.73 & 5.11 & 14.00 & 27.50 & 4.85 & 15.50 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+{\small MLP} & 19.80 & 5.09 & 14.23 & 27.42 & 4.87 & 15.58 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\small Decision }{\small\par}
+
+{\small Table}
+\end{cellvarwidth} & 7.44 & 1.47 & 5.77 & 13.60 & 2.97 & 3.21 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+{\small XGBoost} & 6.46 & 0.70 & 5.38 & 7.64 & 2.03 & 2.24 & \textless 0.0001 & \textless 0.0001 & {*}{*}{*}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\small Random}{\small\par}
+
+{\small Forest}
+\end{cellvarwidth} & 4.23 & 0.44 & 3.40 & 4.94 & 1.00 & 0.00 & NA & NA & control\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\caption{Statistical comparison of the eight models against Random Forest:
+classification error, average rank and significance tests.\label{tab:Statistical-comparison-of}}
+
+\end{table}
+
+Among the remaining classifiers, XGBoost (6.46\%) and Decision Table
+(7.44\%) ranked second and third, respectively, showing relatively
+low error rates yet still differing significantly from Random Forest.
+Conversely, the neural network-based and evolutionary approaches (L-BFGS,
+MLP, Adam, GenClass, and RBFNetwork) exhibited substantially higher
+mean errors ranging from 19.73\% to 27.91\% alongside higher standard
+deviations, demonstrating the clear superiority of Random Forest for
+this dataset. 
+
+Figure \ref{fig:Mean-classification-error} illustrates the comparative
+classification error rates across the eight evaluated models.
+
+\begin{figure}[H]
+
+\begin{centering}
+\includegraphics[width=1\textwidth,keepaspectratio]{dataearthquake_chart1}
+\par\end{centering}
+\caption{Mean classification error per method with standard deviation and statistical
+comparison relative to RandomForest (paired t-test): {*}{*}{*} p \textless{}
+0.001 \label{fig:Mean-classification-error}}
+
+\end{figure}
+
+Random Forest clearly outperformed all competing methods, achieving
+both the lowest mean error and the smallest standard deviation (\textpm 0.44\%),
+indicating high predictive stability. While XGBoost and Decision Table
+maintain relatively low error rates, they still exhibit statistically
+significant performance drops compared to Random Forest (p\textless 0.0001). 
+
+\subsection{Precision and Recall}
+
+Precision and recall are evaluation metrics used to assess the performance
+of a machine learning model. Precision expresses the proportion of
+predicted positive cases that are actually correct, while recall indicates
+the proportion of true positive cases that the model successfully
+identifies. Together, these metrics provide essential insight into
+the effectiveness of a model in classification tasks. Precision is
+calculated as: 
+\begin{equation}
+\mbox{{\color{blue}Precision}}=\frac{\mbox{True Positives}}{\mbox{True Positives}+\mbox{False Positives}}
+\end{equation}
+
+Precision reflects the model’s ability to avoid false positives, making
+it a key indicator of prediction reliability. In other words, the
+higher the value, the fewer the errors. 
+
+The Recall value confirms the model’s ability to correctly identify
+the positive class, reflecting how many of the actual positive instances
+were successfully detected. As with precision, the higher the value,
+the more successful the classification. Recall is calculated as: 
+\begin{equation}
+\mbox{{\color{blue}Recall}}=\frac{\mbox{True Positives}}{\mbox{True Positives}+\mbox{False Negatives}}
+\end{equation}
+
+The following table presents the average values of the precision and
+recall measures for each dataset and for every method, Table \ref{tab11:Precision-=000026-Recall}. 
+
+\begin{table}[H]
+\caption{Comparative summary of average precision and recall values for each
+machine learning technique, by data (3day, 10day, 30day).\label{tab11:Precision-=000026-Recall}}
+
+\centering{}\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline 
+ & \begin{cellvarwidth}[t]
+\centering
+{\small RBF}{\small\par}
+
+{\small Network}
+\end{cellvarwidth} & {\small GenClass} & {\small Adam} & {\small L-BFGS} & \multicolumn{1}{c|}{{\small MLP}} & \multicolumn{1}{c|}{\begin{cellvarwidth}[t]
+\centering
+{\small Decision}{\small\par}
+
+{\small Table}
+\end{cellvarwidth}} & \multicolumn{1}{c|}{{\small XGBoost}} & \multicolumn{1}{c|}{\begin{cellvarwidth}[t]
+\centering
+{\small Random}{\small\par}
+
+{\small Forest}
+\end{cellvarwidth}}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 3day}
+\end{cellvarwidth} & {\small -} & {\small 0.5165} & {\small 0.5647} & {\small 0.7773} & {\small 0.8177} & {\small 0.9377} & {\small 0.9316} & {\small 0.9627}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 3day}
+\end{cellvarwidth} & {\small 0.8272} & {\small 0.3581} & {\small 0.4119} & {\small 0.4236} & {\small 0.4293} & {\small 0.9389} & {\small 0.8601} & {\small 0.9630}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 10day}
+\end{cellvarwidth} & {\small -} & {\small 0.5458} & {\small 0.6594} & {\small 0.6737} & {\small 0.6757} & {\small 0.9191} & {\small 0.9080} & {\small 0.9537}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 10day}
+\end{cellvarwidth} & {\small 0.5918} & {\small 0.4848} & {\small 0.5356} & {\small 0.5417} & {\small 0.5409} & {\small 0.9187} & {\small 0.8124} & {\small 0.9536}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 30day}
+\end{cellvarwidth} & {\small -} & {\small 0.4889} & {\small 0.6859} & {\small 0.6356} & {\small 0.6405} & {\small 0.9187} & {\small 0.9004} & {\small 0.9558}\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 30day}
+\end{cellvarwidth} & {\small 0.7431} & {\small 0.4208} & {\small 0.4997} & {\small 0.5001} & {\small 0.4993} & {\small 0.9188} & {\small 0.7487} & {\small 0.9565}\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Notably, RBFNetwork failed to produce valid precision metrics in the
+majority of the experiments, yielding measurable values in only 3/10,
+2/10, and 0/10 folds across the three respective datasets. Due to
+this high rate of undefined values, an overall average precision was
+omitted for this method.
+
+Next, we will examine the tree techniques that achieved the lowest
+average error, and we will present enhancement strategies for the
+RBFNetwork model utilizing Tabular ResNet. 
+
+\subsection{Machine-Learning Models and Experimental Setup\label{subsec:Computing-Environment-for}}
+
+The Decision Table was first introduced as a machine-learning algorithm
+by Ron Kohavi in 1995 \citep{Kohavi 1995}. It was first presented
+and published at the 8th European Conference on Machine Learning (ECML-95),
+held in Heraklion, Crete, Greece (in the seminal paper ``The Power
+of Decision Tables''). In essence, a Decision Table selects the optimal
+subset via fast incremental cross-validation and stores the value-to-class
+mapping in a hash table, achieving extremely fast and interpretable
+classification \citep{Kohavi 1995}. 
+
+Extreme Gradient Boosting (XGBoost) was created by Tianqi Chen in
+2014, as a research project at the University of Washington \citep{Chen 2014}.
+It was formally published in 2016, in the paper `` XGBoost: A Scalable
+Tree Boosting System'' (KDD 2016), presented at the ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining \citep{Chen 2016}.
+In essence, XGBoost combines smart algorithms for handling missing
+data and rapidly finding optimal splits (weighted quantile sketch)
+with hardware optimization techniques (cache access patterns, data
+compression, and sharding), enabling the training of boosted trees
+across billions of examples with state-of-the-art accuracy and minimal
+computational resources \citep{Chen 2016}. 
+
+Random Forest was introduced in its form by Leo Breiman in 2001, in
+the seminal paper ``Random Forests'' \citep{Breiman 2001}. In essence,
+Random Forest combines multiple independent decision trees by injecting
+controlled randomness, which---by the Law of Large Numbers---prevents
+overfitting and achieves high accuracy comparable to boosting algorithms,
+while leveraging out-of-bag estimation to reliably measure its predictive
+performance \citep{Breiman 2001}. 
+
+The Residual Network (ResNet) architecture was first introduced in
+December 2015 \citep{ResNet 2016,ResNet}, and was primarily designed
+for computer vision tasks, such as image recognition and classification.
+Specifically, it was developed for and debuted at the ImageNet Large
+Scale Visual Recognition Challenge (ILSVRC) 2015, where it won first
+place across multiple visual recognition tracks. This architecture
+effectively addressed the vanishing gradient and degradation problems
+encountered in deep neural networks by introducing residual blocks
+and skip (shortcut) connections. 
+
+Instead of directly approximating an underlying mapping $\mathcal{H}(\mathbf{x})$,
+a residual block reformulates the layer output around a residual function
+$\mathcal{F}(\mathbf{x},\{W_{i}\})$ added to the block input x:
+
+\begin{equation}
+\mathbf{y}=\mathcal{F}(\mathbf{x},\{W_{i}\})+W_{s}\mathbf{x}
+\end{equation}
+
+where x and y denote the input and output representations, $\{W_{i}\}$
+are the learnable parameters of the stacked layers (typically combining
+linear/convolutional operators, batch normalization, and ReLU activations),
+and $W_{s}$ is either an identity mapping or linear projection used
+to match dimensions \citep{ResNet}. When an identity mapping is optimal,
+driving the residual branch toward zero $\mathcal{F}\rightarrow\mathbf{0}$
+is considerably easier for gradient-based optimization than fitting
+an identity function through non-linear layers \citep{ResNet}. 
+
+During backpropagation with a loss function $L$, applying the chain
+rule from a deeper layer $L$ to an earlier layer $l$ yields \citep{ResNet 2016}:
+
+\begin{eqnarray}
+\frac{\partial\mathcal{L}}{\partial\mathbf{x}_{l}} & = & \frac{\partial\mathcal{L}}{\partial\mathbf{x}_{L}}\left(1+\frac{\partial}{\partial\mathbf{x}_{l}}\sum^{L-1}_{i=l}\mathcal{F}(\mathbf{x}_{i},\{W_{i}\})\right)
+\end{eqnarray}
+
+The additive identity term 1 ensures that error gradients propagate
+directly through the shortcut connections without vanishing, enabling
+the stable training of very deep architectures \citep{ResNet 2016,ResNet}. 
+
+The Tabular Residual Network (TabularResNet) architecture was introduced
+in 2021 by Gorishniy et al. \citep{Tabular} as an adaptation of deep
+residual learning \citep{ResNet 2016} for structured, non-sequential
+tabular datasets. It was specifically proposed to bridge the performance
+gap between deep neural networks and gradient boosted decision trees
+(GBDTs), enabling the modeling of complex, non-linear feature interactions
+while mitigating the vanishing gradient and optimization degradation
+problems common in deep architectures \citep{ResNet 2016,Tabular}.
+To achieve this, TabularResNet replaces standard convolutional operations
+with fully connected dense layers encapsulated within residual blocks. 
+
+This design allows the network to learn incremental refinements to
+the input feature representations rather than unreferenced transformations,
+thereby stabilizing optimization and enabling deeper architectures
+without performance degradation \citep{ResNet 2016,Tabular}. In the
+present study, we adopt this TabularResNet architecture as a deep
+feature-extraction backbone prior to the RBF classification head to
+capture non-linear spatio-temporal relationships within our seismic
+catalog data. 
+
+Formally, an input feature vector $\mathbf{x}\in\mathbb{R}^{d_{\text{in}}}$
+is first linearly projected into a latent representation: 
+
+\begin{eqnarray}
+\mathbf{h}_{0} & = & \mathbf{W}_{0}\mathbf{x}+\mathbf{b}_{0}\in\mathbb{R}^{d}
+\end{eqnarray}
+
+The network then applies $L$ stacked residual blocks, where each
+block $l\in\{1,\dots,L\}$updates the representation via an identity
+skip-connection: 
+
+\begin{eqnarray}
+\mathbf{h}_{l} & = & \mathbf{h}_{l-1}+\mathbf{W}_{l,2}\,\text{Dropout}\Big(\sigma\big(\text{BN}(\mathbf{W}_{l,1}\mathbf{h}_{l-1}+\mathbf{b}_{l,1})\big)\Big)+\mathbf{b}_{l,2}
+\end{eqnarray}
+
+where $\mathbf{W}_{l,1},\mathbf{W}_{l,2}\in\mathbb{R}^{d\times d}$
+and $\mathbf{b}_{l,1},\mathbf{b}_{l,2}\in\mathbb{R}^{d}$ are learnable
+parameters, \textbf{$\text{BN}(\cdot)$ }denotes Batch Normalization
+\citep{Batch normalization 2015}, $\sigma(\cdot)$ is the ReLU activation
+\citep{Tabular}, and $\text{Dropout}(\cdot)$ acts as a regularizer
+\citep{Dropout 2014}. Finally, the refined latent representation
+$\ensuremath{\mathbf{h}_{\text{out}}=\sigma(\text{BN}(\mathbf{h}_{L}))\in\mathbb{R}^{d}}$
+is passed to the subsequent RBF layer with $K$ trainable centers
+$\ensuremath{\{\boldsymbol{\mu}_{k}\}^{K}_{k=1}}$ and widths $\ensuremath{\{\sigma_{k}\}^{K}_{k=1}},$
+followed by a linear projection and Softmax output layer: 
+
+\begin{eqnarray}
+\phi_{k}(\mathbf{h}_{\text{out}}) & = & \exp\left(-\frac{\|\mathbf{h}_{\text{out}}-\mathbf{\mu}_{k}\|^{2}_{2}}{2\sigma^{2}_{k}}\right),\hat{\mathbf{y}}=\mathrm{Softmax}\left(\mathbf{W}_{\text{out}}\mathbf{\phi}(\mathbf{h}_{\text{out}})+\mathbf{b}_{\text{out}}\right)
+\end{eqnarray}
+
+where 
+\begin{eqnarray}
+\boldsymbol{\phi}(\mathbf{h}_{\text{out}}) & = & [\phi_{1}(\mathbf{h}_{\text{out}}),\dots,\phi_{K}(\mathbf{h}_{\text{out}})]^{\top}\ensuremath{,}\mathbf{W}_{\text{out}}\in\mathbb{R}^{C\times K}\ensuremath{,and}\mathbf{b}_{\text{out}}\in\mathbb{R}^{C}\ensuremath{for}C
+\end{eqnarray}
+ target classes. 
+
+The enhancement strategies for the RBFNetwork model that use a Tabular
+ResNet were tested as follows. The experiments were carried out on
+Ubuntu under Windows Subsystem for Linux, using the CPU only. The
+proposed Tabular ResNet architecture with Radial Basis Function (RBFNetwork)
+layer substantially reduced the classification error on the seismological
+data. 
+
+Figure \ref{fig:Flowchart-of-the-1} presents the experimental pipelines
+of the three Tabular ResNet-enhanced variants of the RBFNetwork. The
+three variants share model architecture and same data preparation
+and evaluation steps, and differ in the way their hyperparameters
+are selected and in the number of the models that are combined. 
+
+\begin{figure}[H]
+
+\begin{centering}
+\includegraphics[width=1\textwidth,keepaspectratio]{flowchart_resnet_rbf1}
+\par\end{centering}
+\caption{Flowchart of the experimental pipelines for the RBFNetwork enhanced
+with Tabular ResNet: single model, Ensemble-3 and Ensemble-5\label{fig:Flowchart-of-the-1}}
+\end{figure}
+Figure \ref{fig:Flowchart-of-the-1} illustrates the end-to-end experimental
+pipelines for the hybrid Tabular ResNet + RBFNetwork across the three
+symmetrical temporal windows (\textpm 3,\textpm 10, and \textpm 30
+days), comprising seven input features and three target probability
+classes evaluated via 10-fold cross-validation. To prevent data leakage,
+all input features are standardized strictly using the training-fold
+statistics prior to model ingestion. 
+
+The shared backbone architecture projects the 7 standardized input
+features through an initial linear embedding layer (d units), followed
+by L sequential residual blocks (BatchNorm → Linear → ReLU → Dropout
+→ Linear with an identity skip connection) and a final BatchNorm +
+ReLU activation. The resulting latent representations are fed into
+a Radial Basis Function (RBF) layer with trainable centers and widths,
+followed by a linear output projection and a Softmax layer that yields
+posterior probabilities for the three clustering classes. 
+
+To systematically evaluate the impact of hyperparameter optimization
+and model ensembling, three distinct experimental variants are executed: 
+\begin{itemize}
+\item Single Model (Baseline): Employs a fixed configuration across all
+temporal windows without hyperparameter tuning (d=64, 2 residual blocks,
+64 RBF centers initialized via k-means on the embeddings, dropout
+0.1, learning rate 3 {*} 10 \textsuperscript{-3}, 60 epochs, and
+unweighted cross-entropy loss optimized via AdamW with a OneCycle
+scheduler), training a single model (one random seed) per fold. 
+\item Ensemble-3: Conducts a random search across 24 configurations exclusively
+on the \textpm 3-day dataset (using an inner validation split of 15\%
+of the training data across folds 1-2). The optimal configuration
+(d=128, 3 residual blocks, 256 RBF centers, zero dropout, learning
+rate 6 {*} 10 \textsuperscript{-3}, 100 epochs, and unweighted loss)
+is then transferred uniformly across all three temporal windows, where
+three models are trained per fold with distinct random seeds and their
+predicted class probabilities are averaged.
+\item Ensemble-5: Performs window-specific, two-stage hyperparameter tuning
+independently for the \textpm 3,\textpm 10, and \textpm 30 day windows.
+Stage 1 explores a wider search space of 14 configurations on validation
+fold 1, while Stage 2 evaluates the top-3 candidates alongside the
+Ensemble-3 configuration on validation folds 2-3, selecting the optimal
+architecture according to the composite objective 0.5 (1-error) +
+0.5F1. Using the best window-specific settings (d=256, 4 residual
+blocks, 256-512 RBF centers, learning rates between 6 {*} 10 \textsuperscript{-3}
+and 1{*} 10 \textsuperscript{-2}, and mild class weighting with bpow
+(0.2, 0.4) over 100 epochs), five models with distinct seeds are trained
+per fold and combined via probability averaging. 
+\end{itemize}
+Finally, all three pipelines are evaluated strictly on the held-out
+10 test folds---which remain completely isolated from the tuning
+process---reporting the mean and standard deviation across folds
+for classification error (\%), precision, recall, F1-score, one-vs-rest
+ROC AUC, and ROC curves for each temporal window. 
+
+\begin{table}[H]
+
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|l|l|l|c|c|c|c|c|c|}
+\hline 
+Data & RBFNetwork & \multicolumn{3}{c|}{TR-RBF} & \multicolumn{3}{c|}{\begin{cellvarwidth}[t]
+\centering
+TR-RBF
+
+Ensemble-3
+\end{cellvarwidth}} & \multicolumn{3}{c|}{\begin{cellvarwidth}[t]
+\centering
+TR-RBF
+
+Ensemble-5
+\end{cellvarwidth}}\tabularnewline
+\hline 
+ & Error & Error & F1 & AUC & Error & F1 & AUC & Error & F1 & AUC\tabularnewline
+\hline 
+{\small 3day} & \multirow{1}{*}{{\small 17.27\%}} & \multirow{1}{*}{11.05\%} & 70.62\%  & 94.44\%  & 8.69\% & 80.20\% & 96.29\% & 8.02\% & 83.06\% & 96.97\%\tabularnewline
+\hline 
+{\small 10day} & {\small 40.78\%} & \multirow{1}{*}{14.47\%} & 70.19\% & 93.92\% & 11.41\% & 78.22\% & 96.42\% & 11.02\% & 81.63\% & 96.95\%\tabularnewline
+\hline 
+{\small 30day} & {\small 25.67\%} & 14.06\% & 56.67\% & 91.21\% & 10.09\% & 70.47\% & 95.48\% & 9.75\% & 76.38\% & 96.33\%\tabularnewline
+\hline 
+{\small Average} & {\small 27.91\%} & 13.20\% & 65.82\% & 93.08\% & 10.06\% & 76.29\% & 96.06\% & 9.60\% & 80.35\% & 96.75\%\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\caption{Mean classification error, F1-score and ROC AUC (\%) over the 10 folds
+for the RBFNetwork and its TabularResNet variants, per time window.\label{tab:Experimental-results-on-1}}
+\end{table}
+Table \ref{tab:Experimental-results-on-1} reports the mean classification
+error, F1-score and ROC AUC of the RBFNetwork and its TabularResNet
+variants for each time window. In this table and in Table \ref{tab:Comparative-summary-of},
+TR-RBF denotes the TabularResNet + RBFNetwork model, Ensemble-3 and
+Ensemble-5 denote the average of the class probabilities of three
+and five such models trained with different random seeds, and Error,
+F1 and AUC are the mean classification error, F1-score and ROC AUC
+(\%) over the 10 folds. Averaged over the 10 folds and the three time
+windows (3, 10 and 30 days), the mean error decreased from 27.91\%
+for the baseline RBFNetwork to 13.20\% for the single Tabular ResNet-RBF
+model, a relative reduction of 52.7\%. Hyperparameter tuning combined
+with an ensemble of five models further lowered the error to 9.60\%,
+corresponding to a relative reduction of 65.6\% with respect to the
+baseline. The improvement was consistent across all three windows. 
+
+\begin{table}[H]
+\begin{centering}
+\begin{adjustbox}{max width=\linewidth}%
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+ & RBFNetwork & TR-RBF & \begin{cellvarwidth}[t]
+\centering
+TR-RBF
+
+Ensemble-3
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+TR-RBF
+
+Ensemble-5
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 3day}
+\end{cellvarwidth} & {\small -} & 0.8189 & 0.8545 & 0.8396\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 3day}
+\end{cellvarwidth} & {\small 0.8272} & 0.6463 & 0.7630 & 0.8242\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 10day}
+\end{cellvarwidth} & {\small -} & 0.8109 & 0.8401 & 0.8161\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 10day}
+\end{cellvarwidth} & {\small 0.5918} & 0.6771 & 0.7534 & 0.8168\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Precision}{\footnotesize\par}
+
+{\footnotesize 30day}
+\end{cellvarwidth} & {\small -} & 0.7259 & 0.8286 & 0.7658\tabularnewline
+\hline 
+\begin{cellvarwidth}[t]
+\centering
+{\footnotesize Recall}{\footnotesize\par}
+
+{\footnotesize 30day}
+\end{cellvarwidth} & {\small 0.7431} & 0.5439 & 0.6609 & 0.7620\tabularnewline
+\hline 
+\end{tabular}\end{adjustbox}
+\par\end{centering}
+\caption{Average precision and recall of the RBFNetwork and its TabularResNet
+variants, per time window.\label{tab:Comparative-summary-of}}
+
+\end{table}
+
+Table \ref{tab:Comparative-summary-of} reports the macro-averaged
+precision and recall of the Tabular ResNet-enhanced variants for each
+temporal window. The single Tabular ResNet-RBFNetwork model achieved
+a precision of 0.8189, 0.8109 and 0.7259 for the 3,10 and 30 day temporal
+windows, respectively, but its recall was considerably lower (0.6463,
+0.6771 and 0.5439). The model was therefore conservative: its predictions
+were usually correct, but it missed a substantial share of the true
+instances of each class. 
+
+Hyperparameter tuning combined with a three-model ensemble improved
+both metrics in every temporal window. Ensemble-3 achieved the highest
+precision in all temporal windows (0.8286--0.8545), whereas Ensemble-5,
+which combines window-specific tuning with light class weighting,
+achieved the highest recall among the TabularResNet variants (0.7620--0.8242).
+The recall of Ensemble-5 was substantially higher than that of the
+single model (0.5439--0.6771), while its precision remained above
+that of the single model. 
+
+\section{Discussion\label{sec:Discussion}}
+
+The results show that strong earthquakes are clearly clustered in
+time at the regional level. As the search window around each event
+was widened from \textpm 3 to \textpm 10 and \textpm 30 days, the
+number of grouped events kept increasing, but each extension added
+fewer new events than the previous one. This does not contradict Omori's
+law\citep{Omori 1894}, which states that the rate of triggered events
+decreases with time after a strong earthquake. A wider window simply
+collects more of the later events, such as delayed aftershocks, stress-transfer
+interactions and longer swarm sequences, while the slowing growth
+reflects the expected decay of triggering at longer time intervals.
+
+The machine-learning experiments show that the regional clustering
+class can be reproduced with good accuracy from the basic attributes
+of each event, even though the region and the timestamp, which were
+used to build the classes, were not given to the models as inputs.
+Tree-based models, led by Random Forest, were clearly the most accurate.
+A likely reason is that tree-based models handle well the sharp, irregular
+boundaries that geographic coordinates create between regions with
+different behaviour, whereas conventional neural networks tend to
+produce smoother decision boundaries and are more sensitive to feature
+scaling and initialization. The hybrid TabularResNet-RBF architecture
+reduced this weakness to a large extent: the residual connections
+allow the network to learn a richer representation of the input before
+the radial basis function layer, and combining several trained models
+made the results more stable. Even so, the tree-based models remained
+the most accurate and the simplest to use for this type of data.
+
+Some methodological choices should be taken into account when interpreting
+these results. The full catalogue contains 6,566,625 records, but
+global networks do not detect small earthquakes equally well in all
+parts of the world and in all periods. For this reason, and to keep
+the analysis manageable, only events with M \ensuremath{\ge} 5.0 were
+used, which left 92,102 events. This threshold is common practice
+in global statistical seismology and clustering studies\citep{Chinnery 1969,Nievas 2020,Chen 2023},
+but it means that the finer foreshock and aftershock sequences of
+smaller events are not captured. In addition, the limits of the three
+classes (25\% and 65\%) were chosen on the basis of domain intuition:
+low rates indicate mostly independent background seismicity, high
+rates indicate dominant clustering, and the intermediate range describes
+transitional behaviour. These limits are clear and easy to interpret,
+but they are not derived from the data. Finally, because the models
+reproduce classes computed from the same historical catalogue, the
+results describe past regional behaviour and should not be read as
+a forecast of future earthquakes.
+
+\section{Conclusions\label{sec:Conclusions}}
+
+In this study, we examined how often strong earthquakes (M \ensuremath{\ge}
+5.0) occur in groups within the same region, using a global catalogue
+from 1970 to 2026 that contains 92,102 such events in 618 regions.
+For each event, we searched for other events in the same region within
+symmetric time windows of \textpm 3, \textpm 10 and \textpm 30 days.
+The number of grouped events increased steadily as the window widened,
+confirming that strong regional seismicity is clearly clustered in
+time. Based on the share of grouped events in each region, every region
+was assigned to one of three classes of earthquake occurrence probability:
+low, moderate or high. We then trained eight machine-learning models
+to reproduce this classification using only the date, location, depth
+and magnitude of each event.
+
+The main contribution of this work is that it turns regional earthquake
+clustering into a clear classification problem that does not depend
+on subjective declustering rules, and shows that this classification
+can be learned from basic catalogue attributes. Tree-based models
+proved the most suitable for this type of tabular data: Random Forest
+achieved the lowest mean classification error (4.23\%), with XGBoost
+and Decision Table close behind, whereas conventional neural networks
+and rule-based methods had considerably higher errors and less stable
+results. A second contribution is the hybrid TabularResNet-RBF architecture,
+which adds residual connections to a radial basis function network.
+This change reduced the mean error of the standalone RBFNetwork from
+27.91\% to about 9.6\% when five models were combined, a relative
+improvement of 65.6\%, and brought the neural approach much closer
+to the tree-based models.
+
+The framework should be seen as a tool for describing regional seismic
+behaviour and not as a system that forecasts future earthquakes, because
+the models were evaluated on historical records in order to reproduce
+known regional classes. Several directions remain open. First, the
+TabularResNet-RBF experiments should be repeated several times per
+fold, to measure the effect of random initialization and to confirm
+that the improvements are statistically significant. Second, the analysis
+should be extended to smaller earthquakes (M \textless{} 5.0), which
+would capture finer foreshock--aftershock sequences but requires
+handling a much larger volume of data. Third, the fixed class limits
+could be replaced by thresholds learned from the data or by continuous
+probability estimates. Finally, testing the models on a time period
+not used during training would show whether the approach can support
+practical regional hazard assessment.
+
+\vspace{6pt}
+
+
+\authorcontributions{Conceptualization, K.G.B.; methodology, C.K.; software, I.G.T.; validation,
+V.C.; formal analysis, V.C.; resources, I.G.T.; visualization, C.K.;
+supervision, I.G.T. All authors have read and agreed to the published
+version of the manuscript.}
+
+\funding{This research has been financed by the European Union: NextGenerationEU
+through the Program Greece 2.0 National Recovery and Resilience Plan,
+under the call RESEARCH -- CREATE -- INNOVATE, project name “iCREW:
+Intelligent small craft simulator for advanced crew training using
+Virtual Reality techniques” (project code: TAEDK-06195).}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{The original contributions presented in this study are included in
+the article. Further inquiries can be directed to the corresponding
+author.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\begin{adjustwidth}{-\extralength}{0cm}{}
+
+
+\reftitle{References}
+\begin{thebibliography}{99}
+\bibitem{Davison 1904} Davison, C. (1904). The Derby Earthquakes
+of March 24th and May 3rd, 1903. Quarterly Journal of the Geological
+Society, 60(1-4), 215-232. \url{https://doi.org/10.1144/GSL.JGS.1904.060.01-04.18}
+
+\bibitem{Davison 1927} Davison, C. (1927). Twin Earthquakes. The
+Journal of Geology, 35(6), 507-526. \url{https://doi.org/10.1086/623441}
+
+\bibitem{Koto 1928} Kotô, B. (1928). The Twin Earthquake of Tango
+in 1927. Gerlands Beiträge zur Geophysik, 20, 308.
+
+\bibitem{Ando 1975} Ando, M. (1975). Source mechanisms and tectonic
+significance of historical earthquakes along the Nankai Trough, Japan.
+Tectonophysics, 27(2), 119-140. \url{https://doi.org/10.1016/0040-1951(75)90102-X}
+
+\bibitem{Adams 1963} Adams, R. D. (1963). Source characteristics
+of some deep New Zealand earthquakes. New Zealand journal of geology
+and geophysics, 6(2), 209-220. \url{https://doi.org/10.1080/00288306.1963.10420078}
+
+\bibitem{Lay 1980} Lay, T., \& Kanamori, H. (1980). Earthquake doublets
+in the Solomon Islands. Physics of the Earth and Planetary Interiors,
+21(4), 283-304. \url{https://doi.org/10.1016/0031-9201(80)90134-X}
+
+\bibitem{Kagan 1999} Kagan, Y. Y., \& Jackson, D. D. (1999). Worldwide
+doublets of large shallow earthquakes. Bulletin of the Seismological
+Society of America, 89(5), 1147-1155. \url{https://doi.org/10.1785/BSSA0890051147}
+
+\bibitem{Felzer 2004} Felzer, K. R., Abercrombie, R. E., \& Ekstrom,
+G. (2004). A common origin for aftershocks, foreshocks, and multiplets.
+Bulletin of the Seismological Society of America, 94(1), 88-98. \url{https://doi.org/10.1785/0120030069}
+
+\bibitem{Gibowicz 2005} Gibowicz, S. J., \& Lasocki, S. (2005). Earthquake
+doublets and multiplets in the Fiji-Tonga-Kermadec region. Acta Geophysica
+Polonica, 53(3), 239--274.
+
+\bibitem{Grimm 2022} Grimm, C. (2022). How frequent are earthquake
+doublets worldwide?: advancing the epidemic type aftershock sequence
+model to improve forecasts of multi-mainshock sequences (Doctoral
+dissertation, Dissertation, München, Ludwig-Maximilians-Universität,
+2022). \url{https://doi.org/10.5282/edoc.31101}
+
+\bibitem{Utsu 1995} Utsu, T., \& Ogata, Y. (1995). The centenary
+of the Omori formula for a decay law of aftershock activity. Journal
+of Physics of the Earth, 43(1), 1-33. \url{https://doi.org/10.4294/jpe1952.43.1}
+
+\bibitem{Utsu 2002} Utsu, T. (2002). Statistical features of seismicity.
+In International geophysics (Vol. 81, pp. 719-732). Academic Press.
+\url{https://doi.org/10.1016/S0074-6142(02)80246-7}
+
+\bibitem{Utsu 1961} Utsu, T. (1961). A statistical study on the occurrence
+of aftershocks. Geophys. Mag., 30, 521-605.
+
+\bibitem{Ogata 1995} Ogata, Y., Utsu, T., \& Katsura, K. (1995).
+Statistical features of foreshocks in comparison with other earthquake
+clusters. Geophysical Journal International, 121(1), 233-254. \url{https://doi.org/10.1111/j.1365-246X.1995.tb03524.x}
+
+\bibitem{Ogata 1998} Ogata, Y. (1998). Space-time point-process models
+for earthquake occurrences. Annals of the Institute of Statistical
+Mathematics, 50(2), 379-402. \url{https://doi.org/10.1023/A:1003403601725}
+
+\bibitem{Daley 2003} Daley, D. J., \& Vere-Jones, D. (2003). An introduction
+to the theory of point processes: volume I: elementary theory and
+methods. New York, NY: Springer New York. \url{https://doi.org/10.1007/b97277}
+
+\bibitem{Weka} Frank, E., Hall, M. A., \& Witten, I. H. (2016). The
+WEKA Workbench. Online Appendix for “Data Mining: Practical Machine
+Learning Tools and Techniques”, 4th ed.; Morgan Kaufmann.
+
+\bibitem{GenClass} Anastasopoulos, N., Tsoulos, I. G., \& Tzallas,
+A. (2021). GenClass: A parallel tool for data classification based
+on Grammatical Evolution. SoftwareX, 16, 100830. \url{https://doi.org/10.1016/j.softx.2021.100830}
+
+\bibitem{Optimus} Tsoulos, I. G., Charilogis, V., Kyrou, G., Stavrou,
+V. N., \& Tzallas, A. (2025). OPTIMUS: A Multidimensional Global Optimization
+Package. Journal of Open Source Software, 10(108), 7584. \url{https://doi.org/10.21105/joss.07584}
+
+\bibitem{MLP 2017} Taud, H., \& Mas, J. F. (2017). Multilayer perceptron
+(MLP). In Geomatic approaches for modeling land change scenarios (pp.
+451-455). Cham: Springer International Publishing. \url{https://doi.org/10.1007/978-3-319-60801-3_27}
+
+\bibitem{PBGWO 2026} Kyrou, G., Barkas, K. G., Charilogis, V., \&
+Tsoulos, I. G. (2026). Parallel Balanced Grey Wolf Optimizer: A Cooperative
+Parallel Approach for Large-Scale Optimization Problems. Foundations,
+6(2), 21. \url{https://doi.org/10.3390/foundations6020021}
+
+\bibitem{ResNet 2021} Hayou, S., Clerico, E., He, B., Deligiannidis,
+G., Doucet, A., \& Rousseau, J. (2021, March). Stable resnet. In International
+Conference on Artificial Intelligence and Statistics (pp. 1324-1332).
+PMLR.
+
+\bibitem{Kohavi 1995} Kohavi, R. (1995, April). The power of decision
+tables. In European conference on machine learning (pp. 174-189).
+Berlin, Heidelberg: Springer Berlin Heidelberg. \url{https://doi.org/10.1007/3-540-59286-5_57}
+
+\bibitem{Chen 2014} Chen, T. (2014). Introduction to boosted trees.
+University of Washington Computer Science, 22(115), 14-40.
+
+\bibitem{Chen 2016} Chen, T., \& Guestrin, C. (2016, August). Xgboost:
+A scalable tree boosting system. In Proceedings of the 22nd acm sigkdd
+international conference on knowledge discovery and data mining (pp.
+785-794). \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{Breiman 2001} Breiman, L. (2001). Random forests. Machine
+learning, 45(1), 5-32. \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{ResNet 2016} He, K., Zhang, X., Ren, S., \& Sun, J. (2016).
+Deep residual learning for image recognition. In Proceedings of the
+IEEE conference on computer vision and pattern recognition (pp. 770-778).
+\url{https://doi.org/10.1109/CVPR.2016.90}
+
+\bibitem{ResNet} He, K., Zhang, X., Ren, S., \& Sun, J. (2016, September).
+Identity mappings in deep residual networks. In European conference
+on computer vision (pp. 630-645). Cham: Springer International Publishing.
+\url{https://doi.org/10.1007/978-3-319-46493-0_38}
+
+\bibitem{Tabular} Gorishniy, Y.; Rubachev, I.; Khrulkov, V.; Babenko,
+A. Revisiting Deep Learning Models for Tabular Data. Adv. Neural Inf.
+Process. Syst. 2021, 34, 18932--18943.
+
+\bibitem{Batch normalization 2015} Ioffe, S.; Szegedy, C. Batch Normalization:
+Accelerating Deep Network Training by Reducing Internal Covariate
+Shift. In Proceedings of the 32nd International Conference on Machine
+Learning (ICML), Lille, France, 7--9 July 2015; pp. 448--456.
+
+\bibitem{Dropout 2014} Srivastava, N.; Hinton, G.; Krizhevsky, A.;
+Sutskever, I.; Salakhutdinov, R. Dropout: A Simple Way to Prevent
+Neural Networks from Overfitting. J. Mach. Learn. Res. 2014, 15, 1929--1958.
+
+\bibitem{Nievas 2020} Nievas, C. I., Bommer, J. J., Crowley, H.,
+\& van Elk, J. (2020). Global occurrence and impact of small-to-medium
+magnitude earthquakes: a statistical analysis. Bulletin of earthquake
+engineering, 18(1), 1-35. \url{https://doi.org/10.1007/s10518-019-00718-w}
+
+\bibitem{Chinnery 1969} Chinnery, M. A. (1969). Earthquake magnitude
+and source parameters. Bulletin of the Seismological Society of America,
+59(5), 1969-1982. \url{https://doi.org/10.1785/BSSA0590051969}
+
+\bibitem{Chen 2023} Chen, S. K., Chen, P. Y., Wu, Y. M., Chen, C.
+C., \& Chan, C. H. (2023). Temporal variations of earthquake magnitude‐frequency
+relation in the source area of M\ensuremath{\ge} 6.0 earthquakes:
+A systematic survey in Taiwan. Earth and Space Science, 10(12), e2023EA002927.
+\url{https://doi.org/10.1029/2023EA002927}
+
+\bibitem{Omori 1894} Ōmori, F. (1894). On the after-shocks of earthquakes
+(Vol. 7). The University.
+
+\end{thebibliography}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors' response\\
+%Reviewer 2 comments and authors' response\\
+%Reviewer 3 comments and authors' response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\PublishersNote{}
+
+\end{adjustwidth}{}
+\end{document}
